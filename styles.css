@@ -61,7 +61,8 @@ a {
 }
 
 .nav a,
-.language-switch {
+.language-switch,
+.nav-status {
   color: #52524f;
   font-size: 15px;
   line-height: 1;
@@ -95,6 +96,14 @@ a {
   align-items: center;
   padding: 0 14px;
   background: var(--nav-bg-dark);
+}
+
+.nav-status {
+  color: #6b6b67;
+}
+
+.nav-status [data-local-time]::before {
+  content: " / ";
 }
 
 .nav-spacer {
@@ -246,7 +255,8 @@ a {
   }
 
   .nav a,
-  .language-switch {
+  .language-switch,
+  .nav-status {
     font-size: 15px;
   }
 
@@ -283,20 +293,20 @@ a {
 
 @media (max-width: 760px) {
   body {
-    font-size: 18px;
-    line-height: 1.58;
+    font-size: 15px;
+    line-height: 1.5;
   }
 
   .site-header {
-    padding: 34px 22px 0;
+    padding: 24px 18px 0;
   }
 
   .nav {
     width: 100%;
-    min-height: 52px;
+    min-height: 46px;
     flex-wrap: wrap;
     gap: 0;
-    padding: 0 12px 0 16px;
+    padding: 0 11px 0 14px;
     background: #222222;
     border: 0;
     border-radius: 8px;
@@ -309,38 +319,44 @@ a {
   }
 
   .nav a,
-  .language-switch {
+  .language-switch,
+  .nav-status {
     color: #ffffff;
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .nav .brand {
     padding: 0;
     background: transparent;
     color: #ffffff;
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .nav a:not(.brand),
-  .language-switch {
+  .language-switch,
+  .nav-status {
     order: 3;
     display: none;
     width: 100%;
-    padding: 12px 0;
+    padding: 10px 0;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     color: rgba(255, 255, 255, 0.88);
-    font-size: 15px;
+    font-size: 14px;
     text-align: left;
+  }
+
+  .nav-status {
+    line-height: 1.25;
   }
 
   .menu-button {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    min-height: 52px;
+    gap: 8px;
+    min-height: 46px;
     color: #ffffff;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.01em;
     user-select: none;
@@ -350,7 +366,7 @@ a {
   .menu-icon::before,
   .menu-icon::after {
     display: block;
-    width: 24px;
+    width: 21px;
     height: 2px;
     background: currentColor;
     border-radius: 999px;
@@ -381,7 +397,8 @@ a {
   }
 
   .menu-toggle:checked + .nav a:not(.brand),
-  .menu-toggle:checked + .nav .language-switch {
+  .menu-toggle:checked + .nav .language-switch,
+  .menu-toggle:checked + .nav .nav-status {
     display: block;
   }
 
@@ -398,9 +415,9 @@ a {
   }
 
   .page {
-    width: calc(100% - 44px);
-    margin-top: 28px;
-    margin-bottom: 48px;
+    width: calc(100% - 36px);
+    margin-top: 24px;
+    margin-bottom: 42px;
   }
 
   .intro {
@@ -410,19 +427,19 @@ a {
 
   .portrait {
     float: left;
-    width: 126px;
-    height: 148px;
-    margin: 0 18px 10px 0;
+    width: 104px;
+    height: 122px;
+    margin: 0 14px 8px 0;
   }
 
   .intro h1,
   .content-section h2 {
-    font-size: 19px;
+    font-size: 16px;
   }
 
   .quick-links {
     margin-top: 4px;
-    font-size: 18px;
+    font-size: 15px;
     line-height: 1.28;
   }
 
@@ -430,51 +447,51 @@ a {
   .contact {
     clear: both;
     max-width: none;
-    margin-top: 34px;
+    margin-top: 28px;
   }
 
   .muted {
-    font-size: 16px;
+    font-size: 13px;
   }
 
   .references {
     clear: both;
     width: 100%;
-    margin: 44px 0 0;
+    margin: 36px 0 0;
     transform: none;
   }
 
   .references + .references {
-    margin-top: 36px;
+    margin-top: 30px;
   }
 
   .references h2 {
-    margin-bottom: 24px;
+    margin-bottom: 18px;
     text-align: left;
-    font-size: 28px;
-    line-height: 1.15;
+    font-size: 21px;
+    line-height: 1.2;
   }
 
   .references h2 a {
     display: inline;
-    font-size: 17px;
+    font-size: 14px;
   }
 
   .reference-item {
-    margin-bottom: 28px;
+    margin-bottom: 22px;
   }
 
   .reference-item h3 {
-    font-size: 19px;
-    line-height: 1.45;
+    font-size: 16px;
+    line-height: 1.35;
   }
 
   .reference-links a,
   .summary {
-    font-size: 18px;
+    font-size: 15px;
   }
 
   .summary {
-    line-height: 1.58;
+    line-height: 1.5;
   }
 }

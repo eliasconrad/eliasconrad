@@ -2,6 +2,7 @@ const languageSwitch = document.querySelector("[data-language-switch]");
 const translatableItems = document.querySelectorAll("[data-i18n]");
 const metaDescription = document.querySelector('meta[name="description"]');
 const menuToggle = document.querySelector(".menu-toggle");
+const localTime = document.querySelector("[data-local-time]");
 
 const metaCopy = {
   de: "Elias Conrad baut Marken-Websites und digitale Güter für lokale Businesses, Projekte und moderne Marken.",
@@ -38,6 +39,21 @@ function setLanguage(language) {
 
 const savedLanguage = localStorage.getItem("site-language");
 setLanguage(savedLanguage || "de");
+
+function updateLocalTime() {
+  if (!localTime) {
+    return;
+  }
+
+  localTime.textContent = new Intl.DateTimeFormat("de-DE", {
+    timeZone: "Europe/Berlin",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date());
+}
+
+updateLocalTime();
+setInterval(updateLocalTime, 1000);
 
 if (languageSwitch) {
   languageSwitch.addEventListener("click", () => {
