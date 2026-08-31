@@ -1,0 +1,249 @@
+{
+  "aktualisiert": "2026-08-31T10:20:49.922Z",
+  "zeitraumTage": 90,
+  "commitsGesamt": 703,
+  "projekteGesamt": 6,
+  "zeigt": 40,
+  "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-31T10:17:35Z",
+      "anfang": "Fünfzehn zurück, ohne den …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-31T09:48:12Z",
+      "anfang": "Der Abspieler bekommt eine …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-31T09:42:59Z",
+      "anfang": "Vorlesen ist ein Knopf, kein …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-31T09:28:50Z",
+      "anfang": "Eine vorgelesene Antwort …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-31T09:19:12Z",
+      "anfang": "Die Vorlesung wächst in die …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-31T09:08:28Z",
+      "anfang": "Gesperrt heisst gesperrt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-31T08:59:58Z",
+      "anfang": "Wer hören wollte, hört auch …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-31T07:36:36Z",
+      "anfang": "Die Eingabe sitzt auf der …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-31T07:30:23Z",
+      "anfang": "Das Web bleibt zu, solange …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-31T07:11:01Z",
+      "anfang": "Vorlesen im Chat - ein …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-31T06:19:40Z",
+      "anfang": "Die App wird gebaut, wie sie …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T20:53:23Z",
+      "anfang": "Vorgelesene Lerntexte als …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T20:44:05Z",
+      "anfang": "Die Stimme hört auf, wenn die …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T20:34:33Z",
+      "anfang": "Die Gerätestimme ist raus …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T20:26:53Z",
+      "anfang": "Das SQL scheiterte an seinem …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T20:24:06Z",
+      "anfang": "Sieben Stimmen zur Auswahl …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T20:20:20Z",
+      "anfang": "Vorlesen auf gpt-4o-mini-tts …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T20:16:21Z",
+      "anfang": "Der Schüler wählt die Stimme …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T20:10:29Z",
+      "anfang": "Vorlesen lässt sich in den …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T20:01:29Z",
+      "anfang": "Vorlesen kann jetzt auch …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T19:56:55Z",
+      "anfang": "Vorlesen: nach der Kennung …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T19:41:53Z",
+      "anfang": "Das Vorlesen hätte nie aufs …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T19:38:44Z",
+      "anfang": "Vorlesen: „einen Moment\" …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T19:35:51Z",
+      "anfang": "Vorlesen über Azure statt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T19:28:26Z",
+      "anfang": "Vorlesen: erst die bessere …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T19:19:29Z",
+      "anfang": "Dieselbe Eingabeinsel im …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T19:12:55Z",
+      "anfang": "Das Sessiongespräch wird ein …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T18:52:37Z",
+      "anfang": "Eine echte Session …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T18:44:14Z",
+      "anfang": "Drei Funktionen waren gebaut …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T18:29:42Z",
+      "anfang": "Die Verlängerung für schnelle …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T18:23:54Z",
+      "anfang": "Der Antwortvergleich hat …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T18:19:49Z",
+      "anfang": "Zwei Wächter gegen die Sorte …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T18:03:21Z",
+      "anfang": "Der eigene Stoff zählt jetzt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T17:45:58Z",
+      "anfang": "Lesekarte: erst am echten …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T17:02:41Z",
+      "anfang": "Lesekarte: die Lernsession …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T16:43:15Z",
+      "anfang": "Der Schüler darf selbst …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T16:37:44Z",
+      "anfang": "In der Lernsession kann …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T16:30:31Z",
+      "anfang": "Die Längen sagen jetzt, was …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T16:26:21Z",
+      "anfang": "Der Fehlerspeicher schaut …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-08-30T16:18:53Z",
+      "anfang": "Inhalt schlägt Form - und ein …"
+    }
+  ]
+}

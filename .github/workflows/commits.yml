@@ -1,0 +1,45 @@
+name: Commit-Aktivität aktualisieren
+
+on:
+  schedule:
+    # Alle sechs Stunden. Haeufiger bringt nichts: Die Seite zeigt Tage und Uhrzeiten, keine
+    # Sekunden, und jeder Lauf erzeugt einen Commit im Repo.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+# Der eingebaute GITHUB_TOKEN darf nur schreiben, was er hier zugestanden bekommt.
+permissions:
+  contents: write
+
+concurrency:
+  group: commit-aktivitaet
+  cancel-in-progress: true
+
+jobs:
+  sammeln:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Aktivität sammeln
+        env:
+          # NICHT der eingebaute GITHUB_TOKEN: Der sieht nur dieses eine Repo. Fuer die privaten
+          # Projekte braucht es ein eigenes Token mit Lesezugriff darauf.
+          GH_TOKEN: ${{ secrets.AKTIVITAET_TOKEN }}
+        run: node scripts/commits-sammeln.mjs
+
+      - name: Änderung committen
+        run: |
+          if git diff --quiet -- activity.json; then
+            echo "Keine Änderung."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add activity.json
+          git commit -m "Commit-Aktivität aktualisiert"
+          git push

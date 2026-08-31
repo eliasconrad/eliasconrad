@@ -495,3 +495,320 @@ a {
     line-height: 1.5;
   }
 }
+
+/* Das Sprite ist nur ein Ablageort fuer die <symbol>-Elemente und darf keinen Platz belegen. */
+.logo-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.socials {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* Zeilenabstand kleiner als der Spaltenabstand: Beim Umbruch auf schmalen Bildschirmen bleibt
+     erkennbar, dass die Kanaele zusammengehoeren. */
+  gap: 4px 18px;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+}
+
+.social span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+.social-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: block;
+}
+
+/* Commit-Aktivität */
+
+.commit-liste {
+  margin: 10px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.commit-liste li {
+  /* Feste Spalten fuer Tag, Uhrzeit und Anzahl, das Projekt bekommt den Rest. Ohne Raster
+     tanzen die Zeiten je nach Laenge des Projektnamens, und die Liste wird unlesbar. */
+  display: grid;
+  grid-template-columns: 74px 52px minmax(0, max-content) 1fr;
+  align-items: baseline;
+  gap: 0 14px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--soft-line);
+}
+
+.commit-liste li:last-child {
+  border-bottom: 0;
+}
+
+.commit-tag,
+.commit-uhr {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.commit-projekt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+
+/* Das Fragment ist der eigentliche Inhalt der Zeile und steht deshalb in der Textfarbe, waehrend
+   Tag, Uhrzeit und Repo zurueckgenommen sind. */
+.commit-anfang {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+
+/* Erste Zeile eines Tages bekommt etwas Luft darueber - so wird der Tageswechsel sichtbar,
+   ohne dass eine zusaetzliche Ueberschriftzeile noetig ist. */
+.commit-liste li.commit-tagwechsel {
+  margin-top: 12px;
+}
+
+.commit-liste li.commit-tagwechsel:first-child {
+  margin-top: 0;
+}
+
+.commit-liste li:not(.commit-tagwechsel) {
+  border-top: 0;
+}
+
+/* Herkunftszeile unter der Commit-Liste: Link und Erklaerung nebeneinander, auf schmalen
+   Bildschirmen untereinander. */
+/* Der Sprung von den Projekten zum Commit-Abschnitt ist ein Themenwechsel und braucht mehr Luft
+   als der Abstand zwischen zwei gleichartigen Abschnitten. */
+#aktivitaet {
+  margin-top: 96px;
+}
+
+.commit-herkunft {
+  /* Steht ueber der Liste: Wer nicht taeglich committet, soll erst lesen, was das ist, und dann
+     die Zeitstempel sehen - nicht umgekehrt. Mittig, weil die Ueberschrift darueber es auch ist;
+     die Liste darunter bleibt bewusst linksbuendig. */
+  margin: 6px auto 42px;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+/* Das kleinere Schriftmass von .muted vererbt sich nicht auf den Link darin. */
+.commit-herkunft .social {
+  font-size: 13px;
+}
+
+/* Das Alter steht bewusst unter den Kanaelen und nicht mehr im Kopf: Dort ist die Reihenfolge
+   Name, Sprungleiste, Arbeitsschwerpunkte, Interessen - eine vierte Zeile hat den Aufbau
+   auseinandergezogen. */
+.alter {
+  margin-top: 8px;
+}
+
+/*
+ * Der Handy-Block steht bewusst ganz am Ende.
+ *
+ * Er stand vorher weiter oben - vor den Grundregeln fuer #aktivitaet, .commit-herkunft und
+ * .commit-tagwechsel. Bei gleicher Spezifitaet entscheidet die Reihenfolge, also haben die
+ * spaeteren Grundregeln drei Werte hier still ueberschrieben. Sichtbar wurde es erst beim
+ * Nachmessen: Der Abstand war auf dem Handy derselbe wie am Rechner statt kleiner. Wer hier
+ * etwas ergaenzt, haengt es hinten an.
+ */
+@media (max-width: 620px) {
+  /* Dieselben vier Spalten wie am Rechner, nur enger und kleiner gesetzt - der Aufbau bleibt
+     derselbe. Vorher rutschte das Fragment in eine eigene Zeile, und die Liste sah auf dem
+     Handy anders aus als am Rechner statt nur kleiner. */
+  .commit-liste li {
+    grid-template-columns: 50px 38px minmax(0, max-content) 1fr;
+    gap: 0 8px;
+    padding: 3px 0;
+    font-size: 12px;
+  }
+
+  .commit-liste li.commit-tagwechsel {
+    margin-top: 9px;
+  }
+
+  .commit-herkunft {
+    margin-bottom: 30px;
+  }
+
+  /* Die uebrigen Abschnittsueberschriften stehen auf dem Handy bewusst linksbuendig
+     (.references h2 im 760er-Block). Hier passt das nicht: Direkt darunter steht der mittige
+     Herkunftsblock, und die beiden gehoeren zusammen. */
+  #aktivitaet h2 {
+    text-align: center;
+  }
+
+  #aktivitaet {
+    margin-top: 64px;
+  }
+}
+
+/* Cookie-Hinweis
+   ------------------------------------------------------------------------- */
+
+.cookie-hinweis {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: min(424px, calc(100vw - 32px));
+  padding: 20px 22px 22px;
+  background: #ffffff;
+  border-radius: 14px;
+  /* Zwei Schatten: ein weicher, weiter fuer die Hoehe ueber der Seite, ein enger dunkler als
+     Kante - ein einzelner grosser Schatten wirkt auf hellem Grund wie ein grauer Fleck. */
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.06),
+    0 18px 48px rgba(17, 17, 17, 0.16);
+  /* Die Figur ragt ueber den unteren Rand hinaus und wird von der Rundung beschnitten. */
+  overflow: hidden;
+}
+
+/* Zwei Klassen schlagen Klasse+Element - damit gewinnt diese Regel gegen `.cookie-hinweis p`,
+   ohne dass es !important braucht. */
+.cookie-hinweis .cookie-titel {
+  margin: 0 0 6px;
+  padding-right: 30px;
+  /* Die deutsche Zeile gibt das Mass vor - sie ist laenger als die englische und soll auf eine
+     Zeile passen, sonst waechst der Kasten in der Hoehe, obwohl er kleiner werden sollte. */
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.cookie-hinweis p {
+  margin: 0 0 11px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/*
+ * Platz fuer eine eigene Figur unten rechts. Sie erscheint nur, wenn assets/cookie-figur.png
+ * wirklich existiert - das Skript setzt dann `.hat-figur` auf den Kasten. Ohne Datei bleibt der
+ * Kasten so, wie er jetzt ist, statt ein kaputtes Bildsymbol zu zeigen.
+ */
+.cookie-hinweis.hat-figur {
+  overflow: hidden;
+}
+
+/*
+ * Nur der zweite Absatz weicht der Figur aus - genau wie im Vorbild. Der erste steht darueber
+ * und nutzt die volle Breite, weil die Figur erst weiter unten anfaengt. Beide Absaetze
+ * einzuruecken macht die Textspalte unnoetig schmal und den Kasten hoch.
+ */
+/*
+ * `p:last-of-type` statt `p + p`: Seit der Titel selbst ein Absatz ist, waere `p + p` schon der
+ * erste Textabsatz - der soll aber die volle Breite behalten. Nur der letzte weicht der Figur aus.
+ */
+.cookie-hinweis.hat-figur p:last-of-type {
+  margin-right: 176px;
+  padding-bottom: 6px;
+}
+
+.cookie-figur {
+  position: absolute;
+  /* Buendig mit der rechten Kante statt darueber hinaus - sonst schneidet die Karte einen
+     Daumen ab, und die Geste ist der ganze Witz. */
+  right: 0;
+  bottom: -14px;
+  width: 236px;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cookie-hinweis:not(.hat-figur) .cookie-figur {
+  display: none;
+}
+
+.cookie-hinweis p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Gepunktete Unterstreichung wie im Vorbild - ein Hinweis, dass an dem Wort etwas haengt. */
+.cookie-tipp {
+  border-bottom: 1px dotted var(--muted);
+  cursor: help;
+}
+
+.cookie-schliessen {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.cookie-schliessen svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+}
+
+.cookie-schliessen:hover {
+  background: #f0f0ef;
+}
+
+.cookie-schliessen:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+
+@media (max-width: 620px) {
+  .cookie-hinweis {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    padding: 18px 20px 20px;
+  }
+
+  .cookie-hinweis h2 {
+    font-size: 15px;
+  }
+
+  .cookie-hinweis p {
+    font-size: 13px;
+  }
+
+  .cookie-hinweis.hat-figur p:last-of-type {
+    margin-right: 138px;
+  }
+
+  .cookie-figur {
+    width: 178px;
+  }
+
+}
