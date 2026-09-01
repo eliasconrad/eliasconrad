@@ -1,10 +1,106 @@
 {
-  "aktualisiert": "2026-09-01T16:42:28.209Z",
+  "aktualisiert": "2026-09-01T21:04:22.399Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 772,
+  "commitsGesamt": 788,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:01:30Z",
+      "anfang": "Aus „Fokus\" wird überall …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:01:02Z",
+      "anfang": "Mindmap aus dem Text im Chat …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T20:58:17Z",
+      "anfang": "Vorlesen liess sich nicht …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T20:33:11Z",
+      "anfang": "Hausaufgaben: wie viel liegt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T20:23:21Z",
+      "anfang": "Mindmaps kommen auf den …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T20:23:11Z",
+      "anfang": "Abo: die Wege zum eigenen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T20:22:12Z",
+      "anfang": "Abo: der frisch gekaufte …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T20:13:26Z",
+      "anfang": "Abo: die Rechnung hinter dem …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T19:50:08Z",
+      "anfang": "Ziehblatt: feste volle Höhe …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T19:49:54Z",
+      "anfang": "Mindmaps: Fundament …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T19:31:32Z",
+      "anfang": "Hausaufgaben: bis …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T19:17:49Z",
+      "anfang": "Der Funktionsgraph kommt ins …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T18:47:15Z",
+      "anfang": "Ein Vergleichswort in der …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T18:45:00Z",
+      "anfang": "Ablesen: die leeren Antworten …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T18:39:38Z",
+      "anfang": "Die Umlaute kommen zurück …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T18:22:54Z",
+      "anfang": "Der Bauzaun hat die …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -148,102 +244,6 @@
       "privat": true,
       "zeit": "2026-08-31T22:21:55Z",
       "anfang": "Die Verwaltung …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T21:56:10Z",
-      "anfang": "Tiefe statt Buntheit, ein …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T21:36:16Z",
-      "anfang": "Die Schulen-Seite war da, nur …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T21:25:46Z",
-      "anfang": "Eine Seitenbreite, weniger …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T21:04:08Z",
-      "anfang": "Die 200er-Graustufe war auf …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T20:50:39Z",
-      "anfang": "Weniger Farbe auf der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T20:40:23Z",
-      "anfang": "Seite fuer Schulen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T20:19:10Z",
-      "anfang": "Hero: die App-Knoepfe …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T20:13:33Z",
-      "anfang": "Werkzeugreihe, Wortmarke als …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T19:59:02Z",
-      "anfang": "Login neu aufgebaut nach der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T19:42:43Z",
-      "anfang": "Ratgeber: ein Referat …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T19:31:36Z",
-      "anfang": "Auszeichnung fuer /eltern und …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T19:23:28Z",
-      "anfang": "Navigation: \"Lernen\" steht …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T19:09:36Z",
-      "anfang": "Vergleichsseite: Scooly neben …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T18:53:54Z",
-      "anfang": "SEO: was Scooly kann, steht …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T18:50:24Z",
-      "anfang": "Ladezeit: das Hero-Bild war …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T16:28:24Z",
-      "anfang": "KI-Sichtbarkeit: IndexNow …"
     }
   ]
 }
