@@ -1,10 +1,64 @@
 {
-  "aktualisiert": "2026-09-01T11:42:27.983Z",
+  "aktualisiert": "2026-09-01T16:42:28.209Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 763,
+  "commitsGesamt": 772,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T15:50:35Z",
+      "anfang": "Sperrseite: Feld und Knopf …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T15:47:07Z",
+      "anfang": "Das Passwortfeld bleibt beim …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T13:36:23Z",
+      "anfang": "Bauzaun: das Loch bei den …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T13:21:43Z",
+      "anfang": "Sperrseite: ein starker …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T13:11:46Z",
+      "anfang": "Der Bauzaun: die ganze …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T12:52:03Z",
+      "anfang": "Die Max-Karte wird wirklich …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T12:35:52Z",
+      "anfang": "/eltern und /schulen bekommen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T12:01:03Z",
+      "anfang": "Zalando Sans wird wieder …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T11:51:04Z",
+      "anfang": "Zwei Befunde nachgemessen …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -190,60 +244,6 @@
       "privat": true,
       "zeit": "2026-08-31T16:28:24Z",
       "anfang": "KI-Sichtbarkeit: IndexNow …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T16:25:05Z",
-      "anfang": "Chemie, Biologie und …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T15:54:58Z",
-      "anfang": "SEO: scooly.dev leitet auf …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T14:35:07Z",
-      "anfang": "Welle 4: vier Anschreiben an …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T14:32:47Z",
-      "anfang": "Welle 3: jede Ratgeberseite …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T14:28:51Z",
-      "anfang": "Welle 2: drei Fachseiten und …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T14:19:54Z",
-      "anfang": "Ladezeit: KaTeX lag auf jeder …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T13:59:35Z",
-      "anfang": "Website: Geist Mono ist raus …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T13:53:23Z",
-      "anfang": "Website: Monospace und …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-08-31T13:41:01Z",
-      "anfang": "Website: drei Ratgeberseiten …"
     }
   ]
 }
