@@ -1,10 +1,70 @@
 {
-  "aktualisiert": "2026-09-01T21:04:22.399Z",
+  "aktualisiert": "2026-09-02T04:39:21.590Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 788,
+  "commitsGesamt": 798,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:43:13Z",
+      "anfang": "Der Blattkopf …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:34:28Z",
+      "anfang": "Blattkopf: Titel und Kreuz …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:34:09Z",
+      "anfang": "Einstellungsbereiche: die …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:34:09Z",
+      "anfang": "Erledigte Hausaufgaben …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:26:54Z",
+      "anfang": "Ziehblatt: der helle Balken …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:22:29Z",
+      "anfang": "Hörprobe: der Knopf hält …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:20:36Z",
+      "anfang": "Azure ausgebaut - Vorlesen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:12:02Z",
+      "anfang": "Auch in den Rechtstexten …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:04:16Z",
+      "anfang": "Lernsession: die letzten …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-01T21:02:25Z",
+      "anfang": "Vorlesen: dreizehn Stimmen …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -184,66 +244,6 @@
       "privat": true,
       "zeit": "2026-09-01T10:30:39Z",
       "anfang": "Der Farbkopf hebt beim …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T10:23:18Z",
-      "anfang": "Die Fusszeile stand in …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T10:18:46Z",
-      "anfang": "Der Werbesatz beschrieb ein …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T10:13:16Z",
-      "anfang": "Eine Kontaktseite, kein …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T08:44:02Z",
-      "anfang": "Der Cookie-Hinweis sperrt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T08:37:22Z",
-      "anfang": "CSS einbetten: gemessen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T07:07:41Z",
-      "anfang": "Das CSS reist mit der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T06:50:31Z",
-      "anfang": "Vier neue Anleitungen, echte …"
-    },
-    {
-      "projekt": "scooly-status",
-      "privat": false,
-      "zeit": "2026-08-31T22:26:02Z",
-      "anfang": "robots.txt, Sitemap und …"
-    },
-    {
-      "projekt": "scooly-affiliate",
-      "privat": true,
-      "zeit": "2026-08-31T22:26:02Z",
-      "anfang": "robots.txt, Sitemap und …"
-    },
-    {
-      "projekt": "scooly-admin",
-      "privat": true,
-      "zeit": "2026-08-31T22:21:55Z",
-      "anfang": "Die Verwaltung …"
     }
   ]
 }
