@@ -1,10 +1,202 @@
 {
-  "aktualisiert": "2026-09-03T16:28:34.612Z",
+  "aktualisiert": "2026-09-03T21:04:47.526Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 843,
+  "commitsGesamt": 883,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T17:26:12Z",
+      "anfang": "Die Sphäre steht in der …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T17:20:47Z",
+      "anfang": "Die Antwort wird in einem …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T17:05:01Z",
+      "anfang": "Zwei neue Rollen, und der …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T16:40:21Z",
+      "anfang": "Die Stimme wird durchgereicht …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T16:39:46Z",
+      "anfang": "Scooly weiss im Gespräch, was …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T16:07:20Z",
+      "anfang": "Beim „weiss nicht\" gibt es …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T15:42:38Z",
+      "anfang": "Drei gemessene Zeitfresser im …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T15:24:44Z",
+      "anfang": "Abfragen fängt nicht mehr mit …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T13:20:50Z",
+      "anfang": "Die Sphäre pulst jetzt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T13:12:53Z",
+      "anfang": "Der Stern beim App-Start …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T13:08:03Z",
+      "anfang": "Das Empfehlungsprogramm zählt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T13:02:37Z",
+      "anfang": "Punktsphäre nach der …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T12:36:14Z",
+      "anfang": "Aus der Kugel wird das …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T12:17:36Z",
+      "anfang": "Die Kugel ist jetzt Licht …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T11:40:32Z",
+      "anfang": "Der Satz erscheint mit dem …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T11:30:36Z",
+      "anfang": "Preise gegen die Datenbank …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T11:21:35Z",
+      "anfang": "Doppelte Verbrauchsbuchungen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T10:55:31Z",
+      "anfang": "212 ms weniger je Zug - und …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T10:49:42Z",
+      "anfang": "Scooly fragt jetzt nach dem …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T10:42:48Z",
+      "anfang": "Das Licht der Kugel fällt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T10:36:11Z",
+      "anfang": "Eine Klasse kann jetzt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T10:30:03Z",
+      "anfang": "Der freie Modus war ein …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T10:19:08Z",
+      "anfang": "Gespräche nachstellen, ohne …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T10:11:54Z",
+      "anfang": "Das Ohr kostet die Hälfte …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T10:02:54Z",
+      "anfang": "Das Ohr wird ein Viertel …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T09:59:40Z",
+      "anfang": "Das Rennen im Strom, und die …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T09:45:32Z",
+      "anfang": "Die Antwort kommt als Strom …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T09:40:56Z",
+      "anfang": "Ab dem zweiten Zug lief die …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T09:31:18Z",
+      "anfang": "Die Kugel wird zum Verlauf …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T09:27:52Z",
+      "anfang": "Scooly heisst Scooly …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T09:20:58Z",
+      "anfang": "Der erste Satz spricht …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T09:08:47Z",
+      "anfang": "Ein Drittel schneller, kein …"
+    },
     {
       "projekt": "scooly-notes",
       "privat": true,
@@ -14,236 +206,44 @@
     {
       "projekt": "scooly",
       "privat": true,
-      "zeit": "2026-09-02T20:20:05Z",
-      "anfang": "Rechtliches: alle Boxen …"
+      "zeit": "2026-09-03T08:57:48Z",
+      "anfang": "Das Blatt schloss sich selbst …"
     },
     {
       "projekt": "scooly",
       "privat": true,
-      "zeit": "2026-09-02T20:20:05Z",
-      "anfang": "Transaktions-Mails …"
+      "zeit": "2026-09-03T08:51:45Z",
+      "anfang": "Der Ball verschwand, weil …"
     },
     {
       "projekt": "scooly",
       "privat": true,
-      "zeit": "2026-09-02T20:19:50Z",
-      "anfang": "Über uns: Alvaro als …"
+      "zeit": "2026-09-03T08:26:42Z",
+      "anfang": "Sprechen ohne Knopf, und …"
     },
     {
       "projekt": "scooly",
       "privat": true,
-      "zeit": "2026-09-02T20:19:25Z",
-      "anfang": "Sprechen: zuhören, denken …"
+      "zeit": "2026-09-03T08:07:33Z",
+      "anfang": "Sprechen ist ein …"
     },
     {
       "projekt": "scooly",
       "privat": true,
-      "zeit": "2026-09-02T20:18:35Z",
-      "anfang": "Der Erreichbarkeits-Wächter …"
+      "zeit": "2026-09-03T07:44:47Z",
+      "anfang": "Sprechen steht in der …"
     },
     {
       "projekt": "scooly",
       "privat": true,
-      "zeit": "2026-09-02T19:36:45Z",
-      "anfang": "Der Start: das Loch als Kreis …"
+      "zeit": "2026-09-03T07:38:13Z",
+      "anfang": "Sprechen, Schicht 3: aus der …"
     },
     {
       "projekt": "scooly",
       "privat": true,
-      "zeit": "2026-09-02T18:38:45Z",
-      "anfang": "Lernsession: Fussleiste …"
-    },
-    {
-      "projekt": "scooly-admin",
-      "privat": true,
-      "zeit": "2026-09-02T18:31:46Z",
-      "anfang": "Seitenleiste …"
-    },
-    {
-      "projekt": "scooly-admin",
-      "privat": true,
-      "zeit": "2026-09-02T18:25:29Z",
-      "anfang": "Echtes Scooly-Zeichen auf …"
-    },
-    {
-      "projekt": "scooly-admin",
-      "privat": true,
-      "zeit": "2026-09-02T18:25:19Z",
-      "anfang": "Sicherheitshärtung nach …"
-    },
-    {
-      "projekt": "scooly-admin",
-      "privat": true,
-      "zeit": "2026-09-02T18:24:55Z",
-      "anfang": "Passwort-Tresor: geteilte …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-02T17:56:06Z",
-      "anfang": "Builds ausliefern: IPA holen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-02T16:44:01Z",
-      "anfang": "Einstiegsbildschirme, Splash …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-02T16:43:11Z",
-      "anfang": "Onboarding: Fussleiste mit …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-02T16:42:47Z",
-      "anfang": "Chat: die Antwort bekommt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-02T09:51:19Z",
-      "anfang": "Anmeldung über fremde …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:43:13Z",
-      "anfang": "Der Blattkopf …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:34:28Z",
-      "anfang": "Blattkopf: Titel und Kreuz …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:34:09Z",
-      "anfang": "Einstellungsbereiche: die …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:34:09Z",
-      "anfang": "Erledigte Hausaufgaben …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:26:54Z",
-      "anfang": "Ziehblatt: der helle Balken …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:22:29Z",
-      "anfang": "Hörprobe: der Knopf hält …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:20:36Z",
-      "anfang": "Azure ausgebaut - Vorlesen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:12:02Z",
-      "anfang": "Auch in den Rechtstexten …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:04:16Z",
-      "anfang": "Lernsession: die letzten …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:02:25Z",
-      "anfang": "Vorlesen: dreizehn Stimmen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:01:30Z",
-      "anfang": "Aus „Fokus\" wird überall …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T21:01:02Z",
-      "anfang": "Mindmap aus dem Text im Chat …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T20:58:17Z",
-      "anfang": "Vorlesen liess sich nicht …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T20:33:11Z",
-      "anfang": "Hausaufgaben: wie viel liegt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T20:23:21Z",
-      "anfang": "Mindmaps kommen auf den …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T20:23:11Z",
-      "anfang": "Abo: die Wege zum eigenen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T20:22:12Z",
-      "anfang": "Abo: der frisch gekaufte …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T20:13:26Z",
-      "anfang": "Abo: die Rechnung hinter dem …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T19:50:08Z",
-      "anfang": "Ziehblatt: feste volle Höhe …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T19:49:54Z",
-      "anfang": "Mindmaps: Fundament …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T19:31:32Z",
-      "anfang": "Hausaufgaben: bis …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T19:17:49Z",
-      "anfang": "Der Funktionsgraph kommt ins …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T18:47:15Z",
-      "anfang": "Ein Vergleichswort in der …"
+      "zeit": "2026-09-03T07:37:58Z",
+      "anfang": "Sprechen: sieben Fehler …"
     }
   ]
 }
