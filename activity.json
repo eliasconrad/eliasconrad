@@ -1,10 +1,16 @@
 {
-  "aktualisiert": "2026-09-03T04:36:52.529Z",
+  "aktualisiert": "2026-09-03T11:19:19.088Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 814,
+  "commitsGesamt": 843,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly-notes",
+      "privat": true,
+      "zeit": "2026-09-03T08:57:55Z",
+      "anfang": "Notes trägt Scoolys …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -238,12 +244,6 @@
       "privat": true,
       "zeit": "2026-09-01T18:47:15Z",
       "anfang": "Ein Vergleichswort in der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-01T18:45:00Z",
-      "anfang": "Ablesen: die leeren Antworten …"
     }
   ]
 }
