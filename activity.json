@@ -1,10 +1,76 @@
 {
-  "aktualisiert": "2026-09-04T04:38:13.102Z",
+  "aktualisiert": "2026-09-04T11:22:11.247Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 883,
+  "commitsGesamt": 894,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T10:01:40Z",
+      "anfang": "Das SQL zum Rückbau der …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T09:36:02Z",
+      "anfang": "Aus dem gekauften Skill wird …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T09:13:42Z",
+      "anfang": "Die Hilfestufe hält wieder …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T08:57:21Z",
+      "anfang": "Der Hausaufgaben-Skill setzt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T08:50:24Z",
+      "anfang": "Skills, die man kaufen kann …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T08:40:10Z",
+      "anfang": "Mindmaps zeigen den …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T08:34:59Z",
+      "anfang": "Mindmaps bearbeiten: Thema …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T08:25:15Z",
+      "anfang": "Mindmaps: aus dem Stoff bauen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T08:16:39Z",
+      "anfang": "Darstellung: eigenes …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T08:16:22Z",
+      "anfang": "Lernsession: Artwahl …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-03T21:46:16Z",
+      "anfang": "Der Stern beim App-Start …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -178,72 +244,6 @@
       "privat": true,
       "zeit": "2026-09-03T09:31:18Z",
       "anfang": "Die Kugel wird zum Verlauf …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T09:27:52Z",
-      "anfang": "Scooly heisst Scooly …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T09:20:58Z",
-      "anfang": "Der erste Satz spricht …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T09:08:47Z",
-      "anfang": "Ein Drittel schneller, kein …"
-    },
-    {
-      "projekt": "scooly-notes",
-      "privat": true,
-      "zeit": "2026-09-03T08:57:55Z",
-      "anfang": "Notes trägt Scoolys …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T08:57:48Z",
-      "anfang": "Das Blatt schloss sich selbst …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T08:51:45Z",
-      "anfang": "Der Ball verschwand, weil …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T08:26:42Z",
-      "anfang": "Sprechen ohne Knopf, und …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T08:07:33Z",
-      "anfang": "Sprechen ist ein …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T07:44:47Z",
-      "anfang": "Sprechen steht in der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T07:38:13Z",
-      "anfang": "Sprechen, Schicht 3: aus der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T07:37:58Z",
-      "anfang": "Sprechen: sieben Fehler …"
     }
   ]
 }
