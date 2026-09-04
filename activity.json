@@ -1,10 +1,136 @@
 {
-  "aktualisiert": "2026-09-04T11:22:11.247Z",
+  "aktualisiert": "2026-09-04T16:24:29.672Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 894,
+  "commitsGesamt": 915,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T15:41:22Z",
+      "anfang": "Browser-Popup: an onDismiss …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T15:32:54Z",
+      "anfang": "Eingefrorene App nach dem …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T15:18:15Z",
+      "anfang": "Aktionsmenü: Emoji-Reaktionen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T15:12:46Z",
+      "anfang": "Eigener \"Du verlässt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T15:06:08Z",
+      "anfang": "Aktionsmenü: lange Antworten …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T14:59:35Z",
+      "anfang": "Websuche-Antworten: kaputte …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T14:51:31Z",
+      "anfang": "Websuche: Quellenliste …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T14:46:56Z",
+      "anfang": "Zwei UI-Fehler beim Streamen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T14:26:02Z",
+      "anfang": "Websuche: eigenes, tieferes …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T14:24:26Z",
+      "anfang": "Websuche als Werkzeug …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T14:15:47Z",
+      "anfang": "Am Ende der Einrichtung steht …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T13:03:45Z",
+      "anfang": "Pro 7,5× und Max 12,5× - das …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T12:28:38Z",
+      "anfang": "Die Paywall zeigt beide …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T12:27:04Z",
+      "anfang": "Push-Erinnerungen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T12:22:37Z",
+      "anfang": "Die Paywall weiss jetzt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T11:35:08Z",
+      "anfang": "Anmelden mit Apple - das …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T11:25:37Z",
+      "anfang": "Die Uhr bleibt stehen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T11:21:31Z",
+      "anfang": "„Für später speichern\" heisst …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T11:14:47Z",
+      "anfang": "Drei gemeldete Fehler …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T10:41:41Z",
+      "anfang": "Zwei gemeldete Bugs …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-04T10:35:25Z",
+      "anfang": "Formeln werden auch dort …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -118,132 +244,6 @@
       "privat": true,
       "zeit": "2026-09-03T15:24:44Z",
       "anfang": "Abfragen fängt nicht mehr mit …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T13:20:50Z",
-      "anfang": "Die Sphäre pulst jetzt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T13:12:53Z",
-      "anfang": "Der Stern beim App-Start …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T13:08:03Z",
-      "anfang": "Das Empfehlungsprogramm zählt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T13:02:37Z",
-      "anfang": "Punktsphäre nach der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T12:36:14Z",
-      "anfang": "Aus der Kugel wird das …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T12:17:36Z",
-      "anfang": "Die Kugel ist jetzt Licht …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T11:40:32Z",
-      "anfang": "Der Satz erscheint mit dem …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T11:30:36Z",
-      "anfang": "Preise gegen die Datenbank …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T11:21:35Z",
-      "anfang": "Doppelte Verbrauchsbuchungen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T10:55:31Z",
-      "anfang": "212 ms weniger je Zug - und …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T10:49:42Z",
-      "anfang": "Scooly fragt jetzt nach dem …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T10:42:48Z",
-      "anfang": "Das Licht der Kugel fällt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T10:36:11Z",
-      "anfang": "Eine Klasse kann jetzt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T10:30:03Z",
-      "anfang": "Der freie Modus war ein …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T10:19:08Z",
-      "anfang": "Gespräche nachstellen, ohne …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T10:11:54Z",
-      "anfang": "Das Ohr kostet die Hälfte …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T10:02:54Z",
-      "anfang": "Das Ohr wird ein Viertel …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T09:59:40Z",
-      "anfang": "Das Rennen im Strom, und die …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T09:45:32Z",
-      "anfang": "Die Antwort kommt als Strom …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T09:40:56Z",
-      "anfang": "Ab dem zweiten Zug lief die …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T09:31:18Z",
-      "anfang": "Die Kugel wird zum Verlauf …"
     }
   ]
 }
