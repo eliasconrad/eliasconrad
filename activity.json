@@ -1,10 +1,22 @@
 {
-  "aktualisiert": "2026-09-07T04:46:50.235Z",
+  "aktualisiert": "2026-09-07T12:39:10.676Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 941,
+  "commitsGesamt": 943,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-07T11:20:54Z",
+      "anfang": "App-Aufnahmen im …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-07T08:46:06Z",
+      "anfang": "Herunterziehen holt den Stand …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -232,18 +244,6 @@
       "privat": true,
       "zeit": "2026-09-04T13:03:45Z",
       "anfang": "Pro 7,5× und Max 12,5× - das …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T12:28:38Z",
-      "anfang": "Die Paywall zeigt beide …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T12:27:04Z",
-      "anfang": "Push-Erinnerungen …"
     }
   ]
 }
