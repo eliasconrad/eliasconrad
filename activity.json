@@ -1,10 +1,166 @@
 {
-  "aktualisiert": "2026-09-06T20:27:00.982Z",
+  "aktualisiert": "2026-09-07T04:46:50.235Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 915,
+  "commitsGesamt": 941,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T21:16:43Z",
+      "anfang": "Ohne Konto wird nicht gekauft …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T21:09:40Z",
+      "anfang": "SQL-Prüfer: fünf …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T21:07:26Z",
+      "anfang": "Welche SQL-Dateien wirklich …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T21:01:32Z",
+      "anfang": "Formeln setzen wieder - zwei …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T20:37:49Z",
+      "anfang": "Duolingos Lernpfad, eine …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T12:37:16Z",
+      "anfang": "Gamification, Teil 1: Die …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T12:21:54Z",
+      "anfang": "Onboarding: die eigene Regel …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T12:17:18Z",
+      "anfang": "Ein Datenbank-Datum in der …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T12:11:50Z",
+      "anfang": "Ein Schalter, der erst nach …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T12:02:11Z",
+      "anfang": "Sprechen: der Satz erklärte …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T11:59:02Z",
+      "anfang": "Die Prüfungs-Detailseite …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T11:52:02Z",
+      "anfang": "Die Regel gegen „Geschichte · …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T11:48:33Z",
+      "anfang": "Die Kernhandlung im …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T11:46:09Z",
+      "anfang": "Die Chatliste bekommt, was …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T11:41:33Z",
+      "anfang": "Materialien und Quizze …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T11:36:04Z",
+      "anfang": "Prüfungen und Lernstand …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T11:04:40Z",
+      "anfang": "Die Hausaufgabenseite: vier …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T10:49:15Z",
+      "anfang": "Karten liegen statt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T10:37:15Z",
+      "anfang": "Ein Strich für die ganze App …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T10:30:41Z",
+      "anfang": "Die Startseite wirft vier …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T10:10:32Z",
+      "anfang": "Die kleinen Sachen aus den …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T10:02:14Z",
+      "anfang": "Illustrationen für leere …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T09:51:58Z",
+      "anfang": "Die Serie wird sichtbar …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T09:45:58Z",
+      "anfang": "Serie, XP und Stufen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T09:36:36Z",
+      "anfang": "Leere Stellen zeigen jetzt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-06T09:34:34Z",
+      "anfang": "Bewegung bekommt eine …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -88,162 +244,6 @@
       "privat": true,
       "zeit": "2026-09-04T12:27:04Z",
       "anfang": "Push-Erinnerungen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T12:22:37Z",
-      "anfang": "Die Paywall weiss jetzt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T11:35:08Z",
-      "anfang": "Anmelden mit Apple - das …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T11:25:37Z",
-      "anfang": "Die Uhr bleibt stehen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T11:21:31Z",
-      "anfang": "„Für später speichern\" heisst …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T11:14:47Z",
-      "anfang": "Drei gemeldete Fehler …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T10:41:41Z",
-      "anfang": "Zwei gemeldete Bugs …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T10:35:25Z",
-      "anfang": "Formeln werden auch dort …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T10:01:40Z",
-      "anfang": "Das SQL zum Rückbau der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T09:36:02Z",
-      "anfang": "Aus dem gekauften Skill wird …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T09:13:42Z",
-      "anfang": "Die Hilfestufe hält wieder …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T08:57:21Z",
-      "anfang": "Der Hausaufgaben-Skill setzt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T08:50:24Z",
-      "anfang": "Skills, die man kaufen kann …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T08:40:10Z",
-      "anfang": "Mindmaps zeigen den …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T08:34:59Z",
-      "anfang": "Mindmaps bearbeiten: Thema …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T08:25:15Z",
-      "anfang": "Mindmaps: aus dem Stoff bauen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T08:16:39Z",
-      "anfang": "Darstellung: eigenes …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T08:16:22Z",
-      "anfang": "Lernsession: Artwahl …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T21:46:16Z",
-      "anfang": "Der Stern beim App-Start …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T17:26:12Z",
-      "anfang": "Die Sphäre steht in der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T17:20:47Z",
-      "anfang": "Die Antwort wird in einem …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T17:05:01Z",
-      "anfang": "Zwei neue Rollen, und der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T16:40:21Z",
-      "anfang": "Die Stimme wird durchgereicht …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T16:39:46Z",
-      "anfang": "Scooly weiss im Gespräch, was …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T16:07:20Z",
-      "anfang": "Beim „weiss nicht\" gibt es …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T15:42:38Z",
-      "anfang": "Drei gemessene Zeitfresser im …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-03T15:24:44Z",
-      "anfang": "Abfragen fängt nicht mehr mit …"
     }
   ]
 }
