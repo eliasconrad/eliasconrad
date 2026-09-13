@@ -1,10 +1,40 @@
 {
-  "aktualisiert": "2026-09-13T16:21:07.165Z",
+  "aktualisiert": "2026-09-13T20:53:04.765Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 943,
+  "commitsGesamt": 948,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-13T19:35:57Z",
+      "anfang": "Der Bauzaun fällt - samt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-13T18:48:34Z",
+      "anfang": "Die SwiftUI-App ist die App …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-13T18:15:49Z",
+      "anfang": "checkpoint before …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-07T12:39:13Z",
+      "anfang": "Hochladen ging seit dem …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-07T11:22:19Z",
+      "anfang": "Kacheln wachsen mit der …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -214,36 +244,6 @@
       "privat": true,
       "zeit": "2026-09-04T14:51:31Z",
       "anfang": "Websuche: Quellenliste …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T14:46:56Z",
-      "anfang": "Zwei UI-Fehler beim Streamen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T14:26:02Z",
-      "anfang": "Websuche: eigenes, tieferes …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T14:24:26Z",
-      "anfang": "Websuche als Werkzeug …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T14:15:47Z",
-      "anfang": "Am Ende der Einrichtung steht …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T13:03:45Z",
-      "anfang": "Pro 7,5× und Max 12,5× - das …"
     }
   ]
 }
