@@ -1,10 +1,28 @@
 {
-  "aktualisiert": "2026-09-14T05:00:31.188Z",
+  "aktualisiert": "2026-09-14T12:53:34.241Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 948,
+  "commitsGesamt": 951,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly-status",
+      "privat": false,
+      "zeit": "2026-09-14T09:27:57Z",
+      "anfang": "Der Wächter kennt das …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-14T08:50:44Z",
+      "anfang": "Der Türsteher hört auf elias …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-14T08:50:43Z",
+      "anfang": "Der Türsteher: die Website …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -226,24 +244,6 @@
       "privat": true,
       "zeit": "2026-09-04T15:12:46Z",
       "anfang": "Eigener \"Du verlässt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T15:06:08Z",
-      "anfang": "Aktionsmenü: lange Antworten …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T14:59:35Z",
-      "anfang": "Websuche-Antworten: kaputte …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T14:51:31Z",
-      "anfang": "Websuche: Quellenliste …"
     }
   ]
 }
