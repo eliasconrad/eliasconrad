@@ -63,7 +63,8 @@
           "url": "https://www.eliasconrad.eu/",
           "image": { "@id": "https://www.eliasconrad.eu/#portraet" },
           "jobTitle": ["Gründer", "Webentwickler"],
-          "description": "Baut Marken-Websites und digitale Güter für lokale Unternehmen, Projekte und persönliche Marken.",
+          "description": "Gründer und Webentwickler aus Pfarrkirchen in Niederbayern. Baut die KI-Lern-App Scooly und führt Elias Conrad Services, ein Studio für Websites und Marken im deutschsprachigen Raum.",
+          "disambiguatingDescription": "Gründer und Webentwickler aus Pfarrkirchen in Niederbayern, Gründer von Scooly und Elias Conrad Services - nicht der gleichnamige Lautenist und Gitarrist aus Berlin und nicht der Student an der Universität Münster.",
           "email": "mailto:hallo@eliasconrad.eu",
           "address": {
             "@type": "PostalAddress",
@@ -101,6 +102,50 @@
           "numberOfEmployees": { "@type": "QuantitativeValue", "value": 2 },
           "areaServed": ["DE", "AT", "CH"],
           "knowsLanguage": ["de", "en"]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://www.eliasconrad.eu/#fragen",
+          "isPartOf": {
+            "@id": "https://www.eliasconrad.eu/#website"
+          },
+          "about": {
+            "@id": "https://www.eliasconrad.eu/#elias"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Wer ist Elias Conrad?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Elias Conrad ist ein Gründer und Webentwickler aus Pfarrkirchen in Niederbayern. Er baut die KI-Lern-App Scooly und führt Elias Conrad Services, ein Studio für Websites und Marken im deutschsprachigen Raum. Nicht zu verwechseln mit dem gleichnamigen Lautenisten und Gitarristen aus Berlin."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Was macht Elias Conrad?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Er entwirft und baut Websites, Marken und digitale Produkte - Design, Branding und Entwicklung in einer Hand, ohne Agenturaufbau dazwischen. Daneben entwickelt er Scooly, einen KI-Lernassistenten für den Schulalltag."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Welche Firmen hat Elias Conrad gegründet?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Scooly, eine KI-Lern-App für Schülerinnen und Schüler, und Elias Conrad Services, ein Studio für Websites und Marken, das er zu zweit führt. FORMA, eine Skincare-Marke, ruht derzeit."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Wo sitzt Elias Conrad?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In Pfarrkirchen in Niederbayern. Gearbeitet wird für Kunden in Deutschland, Österreich und der Schweiz - der Ort ist der Sitz, nicht die Grenze."
+              }
+            }
+          ]
         },
         {
           "@type": "ImageObject",
@@ -481,6 +526,47 @@
               </button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!--
+        Vier Fragen in ganzen Saetzen.
+
+        Der Grund steht nicht im Design, sondern in der Suche: Eine
+        KI-Uebersicht baut ihre Antwort aus Saetzen, die sie irgendwo
+        findet, und sie nimmt am liebsten den, der die Frage direkt
+        beantwortet. "Elias Conrad ist ein Gruender und Webentwickler aus
+        Pfarrkirchen" ist so ein Satz. "Willkommen auf meiner Seite" ist
+        keiner.
+
+        Der Hinweis auf den Lautenisten ist Absicht und kein Scherz: Unter
+        diesem Namen gibt es einen Musiker in Berlin mit eigener Seite, einen
+        Studenten in Muenster und einen YouTube-Kanal. Wer nicht sagt, wer er
+        NICHT ist, ueberlaesst die Entscheidung der Suchmaschine.
+
+        Derselbe Wortlaut steht als FAQPage in den strukturierten Daten
+        oben. Weicht eines von beiden ab, wertet Google das als Verstoss -
+        also immer beides zusammen aendern.
+      -->
+      <section id="fragen" class="references">
+        <h2><span data-i18n data-de="H&auml;ufige Fragen" data-en="Common questions">H&auml;ufige Fragen</span></h2>
+        <div class="fragen">
+        <div class="frage">
+          <h3 data-i18n data-de="Wer ist Elias Conrad?" data-en="Who is Elias Conrad?">Wer ist Elias Conrad?</h3>
+          <p data-i18n data-de="Elias Conrad ist ein Gr&uuml;nder und Webentwickler aus Pfarrkirchen in Niederbayern. Er baut die KI-Lern-App Scooly und f&uuml;hrt Elias Conrad Services, ein Studio f&uuml;r Websites und Marken im deutschsprachigen Raum. Nicht zu verwechseln mit dem gleichnamigen Lautenisten und Gitarristen aus Berlin." data-en="Elias Conrad is a founder and web developer from Pfarrkirchen in Lower Bavaria, Germany. He builds the AI learning app Scooly and runs Elias Conrad Services, a studio for websites and brands. Not to be confused with the lutenist and guitarist of the same name based in Berlin.">Elias Conrad ist ein Gr&uuml;nder und Webentwickler aus Pfarrkirchen in Niederbayern. Er baut die KI-Lern-App Scooly und f&uuml;hrt Elias Conrad Services, ein Studio f&uuml;r Websites und Marken im deutschsprachigen Raum. Nicht zu verwechseln mit dem gleichnamigen Lautenisten und Gitarristen aus Berlin.</p>
+        </div>
+        <div class="frage">
+          <h3 data-i18n data-de="Was macht Elias Conrad?" data-en="What does Elias Conrad do?">Was macht Elias Conrad?</h3>
+          <p data-i18n data-de="Er entwirft und baut Websites, Marken und digitale Produkte - Design, Branding und Entwicklung in einer Hand, ohne Agenturaufbau dazwischen. Daneben entwickelt er Scooly, einen KI-Lernassistenten f&uuml;r den Schulalltag." data-en="He designs and builds websites, brands and digital products - design, branding and development from one person, without an agency structure in between. Alongside that he develops Scooly, an AI learning assistant for school.">Er entwirft und baut Websites, Marken und digitale Produkte - Design, Branding und Entwicklung in einer Hand, ohne Agenturaufbau dazwischen. Daneben entwickelt er Scooly, einen KI-Lernassistenten f&uuml;r den Schulalltag.</p>
+        </div>
+        <div class="frage">
+          <h3 data-i18n data-de="Welche Firmen hat Elias Conrad gegr&uuml;ndet?" data-en="Which companies has Elias Conrad founded?">Welche Firmen hat Elias Conrad gegr&uuml;ndet?</h3>
+          <p data-i18n data-de="Scooly, eine KI-Lern-App f&uuml;r Sch&uuml;lerinnen und Sch&uuml;ler, und Elias Conrad Services, ein Studio f&uuml;r Websites und Marken, das er zu zweit f&uuml;hrt. FORMA, eine Skincare-Marke, ruht derzeit." data-en="Scooly, an AI learning app for students, and Elias Conrad Services, a studio for websites and brands that he runs with one other person. FORMA, a skincare brand, is currently paused.">Scooly, eine KI-Lern-App f&uuml;r Sch&uuml;lerinnen und Sch&uuml;ler, und Elias Conrad Services, ein Studio f&uuml;r Websites und Marken, das er zu zweit f&uuml;hrt. FORMA, eine Skincare-Marke, ruht derzeit.</p>
+        </div>
+        <div class="frage">
+          <h3 data-i18n data-de="Wo sitzt Elias Conrad?" data-en="Where is Elias Conrad based?">Wo sitzt Elias Conrad?</h3>
+          <p data-i18n data-de="In Pfarrkirchen in Niederbayern. Gearbeitet wird f&uuml;r Kunden in Deutschland, &Ouml;sterreich und der Schweiz - der Ort ist der Sitz, nicht die Grenze." data-en="In Pfarrkirchen, Lower Bavaria. Clients are in Germany, Austria and Switzerland - the town is the base, not the boundary.">In Pfarrkirchen in Niederbayern. Gearbeitet wird f&uuml;r Kunden in Deutschland, &Ouml;sterreich und der Schweiz - der Ort ist der Sitz, nicht die Grenze.</p>
+        </div>
         </div>
       </section>
 
