@@ -303,33 +303,46 @@
           data-de="Wo und woran ich arbeite - und was daneben passiert. Aufgenommen 2026 in Pfarrkirchen und unterwegs."
           data-en="Where and what I work on, and what happens alongside it. Taken in 2026 in Pfarrkirchen and on the road.">Wo und woran ich arbeite - und was daneben passiert. Aufgenommen 2026 in Pfarrkirchen und unterwegs.</p>
 
+        <!--
+          WebP als zusaetzliche Quelle, JPEG bleibt im src.
+
+          Das ist kein Detail: Die sieben Fotos wogen zusammen 1,3 MB, jetzt
+          0,5 MB. Ladezeit ist ein Rankingfaktor, und auf dem Handy ueber
+          Mobilfunk entscheidet sie darueber, ob die Seite ueberhaupt
+          gesehen wird.
+
+          Warum das JPEG trotzdem im `src` stehen bleibt: Die Bildersuche
+          und die Sitemap kennen die .jpg-Adressen. Ein Wechsel des `src`
+          wuerde alles verwerfen, was dort schon anlaeuft. Der Browser nimmt
+          das WebP, Google behaelt seine Adresse.
+        -->
         <div class="fotos">
         <figure class="foto">
-          <img src="../assets/fotos/elias-conrad-arbeitsplatz-setup.jpg" alt="Arbeitsplatz mit Studio Display, MacBook und Tastatur auf dem Holzboden" width="685" height="1200" loading="lazy" decoding="async">
+          <picture><source srcset="../assets/fotos/elias-conrad-arbeitsplatz-setup.webp" type="image/webp"><img src="../assets/fotos/elias-conrad-arbeitsplatz-setup.jpg" alt="Arbeitsplatz mit Studio Display, MacBook und Tastatur auf dem Holzboden" width="685" height="1200" loading="lazy" decoding="async"></picture>
           <figcaption data-i18n data-de="Nicht jeder Anfang braucht einen Schreibtisch. Der Bildschirm stand wochenlang auf dem Boden." data-en="Not every start needs a desk. The display sat on the floor for weeks.">Nicht jeder Anfang braucht einen Schreibtisch. Der Bildschirm stand wochenlang auf dem Boden.</figcaption>
         </figure>
         <figure class="foto">
-          <img src="../assets/fotos/elias-conrad-berge-alpen.jpg" alt="Elias Conrad (Mitte) beim Wandern mit zwei Freunden auf einem Gipfel in den Alpen" width="900" height="1200" loading="lazy" decoding="async">
+          <picture><source srcset="../assets/fotos/elias-conrad-berge-alpen.webp" type="image/webp"><img src="../assets/fotos/elias-conrad-berge-alpen.jpg" alt="Elias Conrad (Mitte) beim Wandern mit zwei Freunden auf einem Gipfel in den Alpen" width="900" height="1200" loading="lazy" decoding="async"></picture>
           <figcaption data-i18n data-de="Wandern mit Freunden in den Alpen. Ich bin der in der Mitte." data-en="Hiking in the Alps with friends. I am the one in the middle.">Wandern mit Freunden in den Alpen. Ich bin der in der Mitte.</figcaption>
         </figure>
         <figure class="foto">
-          <img src="../assets/fotos/elias-conrad-tennis-sandplatz.jpg" alt="Elias Conrad beim Aufschlag auf einem Sandplatz bei Sonnenuntergang" width="900" height="1200" loading="lazy" decoding="async">
+          <picture><source srcset="../assets/fotos/elias-conrad-tennis-sandplatz.webp" type="image/webp"><img src="../assets/fotos/elias-conrad-tennis-sandplatz.jpg" alt="Elias Conrad beim Aufschlag auf einem Sandplatz bei Sonnenuntergang" width="900" height="1200" loading="lazy" decoding="async"></picture>
           <figcaption data-i18n data-de="Der letzte Aufschlag, bevor die Sonne weg ist." data-en="The last serve before the sun is gone.">Der letzte Aufschlag, bevor die Sonne weg ist.</figcaption>
         </figure>
         <figure class="foto">
-          <img src="../assets/fotos/elias-conrad-nachts-am-code.jpg" alt="MacBook im Dunkeln mit zwei Terminalfenstern, Arbeit an der Lernapp Scooly" width="900" height="1200" loading="lazy" decoding="async">
+          <picture><source srcset="../assets/fotos/elias-conrad-nachts-am-code.webp" type="image/webp"><img src="../assets/fotos/elias-conrad-nachts-am-code.jpg" alt="MacBook im Dunkeln mit zwei Terminalfenstern, Arbeit an der Lernapp Scooly" width="900" height="1200" loading="lazy" decoding="async"></picture>
           <figcaption data-i18n data-de="Sp&auml;t abends an Scooly, zwei Sitzungen nebeneinander." data-en="Late at night on Scooly, two sessions side by side.">Sp&auml;t abends an Scooly, zwei Sitzungen nebeneinander.</figcaption>
         </figure>
         <figure class="foto">
-          <img src="../assets/fotos/elias-conrad-scooly-entwicklung.jpg" alt="Studio Display mit zwei Entw&uuml;rfen der Scooly-App, daneben ein Whiteboard mit Notizen" width="900" height="1200" loading="lazy" decoding="async">
+          <picture><source srcset="../assets/fotos/elias-conrad-scooly-entwicklung.webp" type="image/webp"><img src="../assets/fotos/elias-conrad-scooly-entwicklung.jpg" alt="Studio Display mit zwei Entw&uuml;rfen der Scooly-App, daneben ein Whiteboard mit Notizen" width="900" height="1200" loading="lazy" decoding="async"></picture>
           <figcaption data-i18n data-de="Zwei Entw&uuml;rfe der App im Vergleich, die offenen Punkte am Whiteboard." data-en="Two drafts of the app side by side, the open points on the whiteboard.">Zwei Entw&uuml;rfe der App im Vergleich, die offenen Punkte am Whiteboard.</figcaption>
         </figure>
         <figure class="foto">
-          <img src="../assets/fotos/elias-conrad-buero-morgens.jpg" alt="Schreibtisch mit Laptop und Kopfh&ouml;rern, Nebel vor dem Fenster" width="702" height="1200" loading="lazy" decoding="async">
+          <picture><source srcset="../assets/fotos/elias-conrad-buero-morgens.webp" type="image/webp"><img src="../assets/fotos/elias-conrad-buero-morgens.jpg" alt="Schreibtisch mit Laptop und Kopfh&ouml;rern, Nebel vor dem Fenster" width="702" height="1200" loading="lazy" decoding="async"></picture>
           <figcaption data-i18n data-de="Nebel vor dem Fenster, Laptop offen." data-en="Fog outside the window, laptop open.">Nebel vor dem Fenster, Laptop offen.</figcaption>
         </figure>
         <figure class="foto">
-          <img src="../assets/fotos/elias-conrad-am-fenster-arbeiten.jpg" alt="Elias Conrad im Profil bei der Arbeit am MacBook am Fenster, mit Kopfh&ouml;rern" width="900" height="1200" loading="lazy" decoding="async">
+          <picture><source srcset="../assets/fotos/elias-conrad-am-fenster-arbeiten.webp" type="image/webp"><img src="../assets/fotos/elias-conrad-am-fenster-arbeiten.jpg" alt="Elias Conrad im Profil bei der Arbeit am MacBook am Fenster, mit Kopfh&ouml;rern" width="900" height="1200" loading="lazy" decoding="async"></picture>
           <figcaption data-i18n data-de="Kopfh&ouml;rer auf, Fenster offen. So sieht der gr&ouml;&szlig;te Teil der Woche aus." data-en="Headphones on, window open. That is most of the week.">Kopfh&ouml;rer auf, Fenster offen. So sieht der gr&ouml;&szlig;te Teil der Woche aus.</figcaption>
         </figure>
         </div>

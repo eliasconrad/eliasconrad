@@ -1149,3 +1149,14 @@ html:not(.js) .schau-knoepfe { display: none; }
   margin: 0;
   color: var(--muted);
 }
+
+/* <picture> ist von Haus aus `inline`.
+
+   Ohne diese Zeile setzt der Browser unter jedem Bild den Zeilenabstand
+   als Luecke - sichtbar als ein paar Pixel Grund unter der Kante, und in
+   der Schau verschiebt sich dadurch die Hoehe der Reihe. `display: block`
+   macht den Rahmen unsichtbar, so wie er gemeint ist. */
+.foto picture,
+.schau-bild picture {
+  display: block;
+}
