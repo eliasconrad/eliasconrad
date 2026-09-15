@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  BILDER STEHEN HIER MIT DRIN, UND ZWAR ABSICHTLICH.
+
+  Google findet Bilder sonst nur, wenn es die Seite ohnehin crawlt und das
+  `<img>` bemerkt. Ein Eintrag hier ist die direkte Anmeldung: Adresse, Titel
+  und Bildunterschrift gehen so an die Bildersuche, ohne dass der Crawler sie
+  aus dem Umfeld erraten muss.
+
+  JEDES NEUE FOTO BRAUCHT HIER EINEN EINTRAG. Ohne den ist es für die
+  Bildersuche praktisch nicht vorhanden.
+
+  Der Dateiname zählt mit: `elias-conrad-pfarrkirchen.jpg` sagt etwas,
+  `IMG_4821.jpg` nichts.
+-->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.eliasconrad.eu/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.eliasconrad.eu/"/>
@@ -8,6 +24,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.eliasconrad.eu/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.eliasconrad.eu/assets/elias-profile.jpg</image:loc>
+      <image:title>Elias Conrad</image:title>
+      <image:caption>Elias Conrad, Gründer von Scooly und FORMA, aus Pfarrkirchen in Bayern.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.eliasconrad.eu/assets/og-card.jpg</image:loc>
+      <image:title>Elias Conrad - Websites und digitale Güter</image:title>
+      <image:caption>Elias Conrad baut Marken-Websites und digitale Güter für lokale Unternehmen, Projekte und persönliche Marken.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://www.eliasconrad.eu/?lang=en</loc>
@@ -16,5 +42,57 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.eliasconrad.eu/"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.eliasconrad.eu/bilder/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.eliasconrad.eu/bilder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.eliasconrad.eu/bilder/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.eliasconrad.eu/bilder/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.eliasconrad.eu/assets/fotos/elias-conrad-arbeitsplatz-setup.jpg</image:loc>
+      <image:title>Arbeitsplatz von Elias Conrad</image:title>
+      <image:caption>Arbeitsplatz von Elias Conrad: Studio Display, MacBook und Tastatur auf dem Holzboden, daneben eine Papierlampe.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.eliasconrad.eu/assets/fotos/elias-conrad-berge-alpen.jpg</image:loc>
+      <image:title>Elias Conrad in den Alpen</image:title>
+      <image:caption>Elias Conrad in den Alpen, auf einem Gipfel über dem Tal.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.eliasconrad.eu/assets/fotos/elias-conrad-tennis-sandplatz.jpg</image:loc>
+      <image:title>Elias Conrad beim Tennis</image:title>
+      <image:caption>Elias Conrad beim Tennis auf dem Sandplatz, Aufschlag bei Sonnenuntergang.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.eliasconrad.eu/assets/fotos/elias-conrad-nachts-am-code.jpg</image:loc>
+      <image:title>Elias Conrad nachts am Code</image:title>
+      <image:caption>Elias Conrad arbeitet nachts an Scooly: zwei Terminalfenster auf dem MacBook, im Dunkeln.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.eliasconrad.eu/assets/fotos/elias-conrad-scooly-entwicklung.jpg</image:loc>
+      <image:title>Elias Conrad entwickelt Scooly</image:title>
+      <image:caption>Entwicklung der Scooly-App bei Elias Conrad: Entwürfe der iPhone-Ansichten auf dem Bildschirm, Notizen am Whiteboard.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.eliasconrad.eu/assets/fotos/elias-conrad-buero-morgens.jpg</image:loc>
+      <image:title>Das Büro von Elias Conrad</image:title>
+      <image:caption>Morgens im Büro von Elias Conrad: Laptop und Kopfhörer am Schreibtisch, Nebel vor dem Fenster.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.eliasconrad.eu/assets/fotos/elias-conrad-am-fenster-arbeiten.jpg</image:loc>
+      <image:title>Elias Conrad bei der Arbeit</image:title>
+      <image:caption>Elias Conrad im Profil bei der Arbeit am MacBook am Fenster, mit Kopfhörern.</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.eliasconrad.eu/assets/video/elias-conrad-buero-mit-mitgruender.jpg</video:thumbnail_loc>
+      <video:title>Ein Arbeitstag zu zweit - Elias Conrad und sein Mitgründer</video:title>
+      <video:description>Der gemeinsame Arbeitsraum von Elias Conrad und seinem Mitgründer: zwei Schreibtische an zwei Fenstern, ein Projekt.</video:description>
+      <video:content_loc>https://www.eliasconrad.eu/assets/video/elias-conrad-buero-mit-mitgruender.mp4</video:content_loc>
+      <video:publication_date>2025-11-01</video:publication_date>
+      <video:duration>14</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 </urlset>

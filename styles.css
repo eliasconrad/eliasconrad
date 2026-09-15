@@ -7,6 +7,28 @@
   --link: #1c6f8f;
   --soft-line: #e6e3df;
   --max-width: 1360px;
+
+  /* ── EINE Breite für Navigation und Inhalt ────────────────────────────
+     Sie standen vorher dreimal getrennt im Stilblatt, mit drei Formeln:
+     `.nav` und `.page` rechneten `calc(100% - 140px)`, `.references` aber
+     `calc(100vw - 140px)`. Auf dem breiten Bildschirm fiel das nicht auf,
+     weil beide bei 1050 anschlagen. In der schmalen Ansicht unter 1200 px
+     war der Inhalt dann 760 breit und die Leiste 700 - sichtbar versetzt.
+
+     `100vw` UND `100%` nebeneinander ist ausserdem gefährlich: `100vw`
+     zählt die Bildlaufleiste mit, `100%` nicht. Sobald der Browser eine
+     sichtbare Leiste zeichnet, laufen beide um deren Breite auseinander.
+
+     Jetzt gibt es je Ansicht genau einen Wert, und `.references` erbt
+     schlicht die Breite von `.page`.                                    */
+  --inhalt-max: 1050px;
+  --inhalt-rand: 140px;
+  /* 15.09.2026: Die Inhaltsbreite ist von 980 auf 1050 px gewachsen und die
+     Textspalte von 700 auf 750 - bewusst ein kleiner Schritt. Beide Werte
+     hängen zusammen: Wächst nur der graue Balken, wird der Rahmen breiter
+     und der Text bleibt schmal, und die Seite sieht leerer aus statt
+     grosszügiger. Unter 1200 px greift die schmale Ansicht, dort bleibt
+     alles wie es war. */
 }
 
 * {
@@ -49,13 +71,29 @@ a {
 }
 
 .nav {
-  width: min(980px, calc(100% - 140px));
+  width: min(var(--inhalt-max), calc(100% - var(--inhalt-rand)));
   min-height: 40px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   gap: 22px;
-  padding: 0;
+  /* Rechts genauso viel Luft wie links.
+
+     Links entsteht der Abstand nicht durch die Leiste, sondern durch die
+     Marke: `.nav .brand` hat `padding: 0 14px` und eine eigene dunklere
+     Fläche, die bewusst bündig an der Kante sitzt - sie soll wie ein
+     Reiter wirken. Rechts stand dagegen nur Text, der bis 1 px an die
+     Kante lief.
+
+     Deshalb hier bewusst NUR rechts ein Abstand, und zwar genau die 14 px
+     der Marke: Dann beginnt der Text links 14 px nach der Kante und endet
+     rechts 14 px davor - optisch gleich, obwohl die Regel es nicht ist.
+     Ein `padding-inline` würde den Reiter von der Kante lösen.
+
+     Die Variable hält beide Werte zusammen; wer die Polsterung der Marke
+     ändert, ändert den rechten Abstand mit.                            */
+  --marken-polster: 14px;
+  padding: 0 var(--marken-polster) 0 0;
   background: var(--nav-bg);
   border: 1px solid var(--soft-line);
 }
@@ -94,7 +132,7 @@ a {
   align-self: stretch;
   display: flex;
   align-items: center;
-  padding: 0 14px;
+  padding: 0 var(--marken-polster);
   background: var(--nav-bg-dark);
 }
 
@@ -111,7 +149,7 @@ a {
 }
 
 .page {
-  width: min(980px, calc(100% - 140px));
+  width: min(var(--inhalt-max), calc(100% - var(--inhalt-rand)));
   margin: 26px auto 58px;
 }
 
@@ -120,7 +158,7 @@ a {
   grid-template-columns: 118px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
-  max-width: 700px;
+  max-width: 750px;
   margin-left: 174px;
 }
 
@@ -154,12 +192,12 @@ a {
 
 .content-section,
 .contact {
-  max-width: 700px;
+  max-width: 750px;
   margin: 34px 0 0 174px;
 }
 
 .references {
-  width: min(980px, calc(100vw - 140px));
+  width: 100%;
   margin: 48px 0 0 50%;
   transform: translateX(-50%);
   padding-top: 2px;
@@ -190,6 +228,33 @@ a {
   font-size: 17px;
   line-height: 1.25;
   letter-spacing: 0;
+}
+
+/* Kennzeichen am Projekttitel -------------------------------------------
+   Sagt in einem Wort, in welchem Zustand ein Projekt ist. Bewusst klein
+   und ohne Farbe ausser der Schrift: Auf einer Seite, die sonst nur
+   Text und Haarlinien kennt, wäre eine bunte Plakette ein Fremdkörper.
+   Der Zustand ist eine Fussnote, nicht die Überschrift.                */
+.kennzeichen {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--soft-line);
+  border-radius: 999px;
+  vertical-align: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Pausiert heisst: liegt, geht aber weiter. Deshalb gedeckt und nicht
+   rot - rot hiesse eingestellt. */
+.kennzeichen-pause {
+  background: var(--nav-bg);
 }
 
 .reference-links,
@@ -231,6 +296,13 @@ a {
 }
 
 @media (max-width: 1200px) {
+  /* Schmale Ansicht: dieselben zwei Variablen, andere Werte - damit
+     Navigation und Inhalt auch hier nicht auseinanderlaufen können. */
+  :root {
+    --inhalt-max: 700px;
+    --inhalt-rand: 48px;
+  }
+
   body {
     font-size: 15px;
   }
@@ -240,7 +312,7 @@ a {
   }
 
   .page {
-    width: min(700px, calc(100% - 48px));
+    width: min(var(--inhalt-max), calc(100% - var(--inhalt-rand)));
   }
 
   .intro,
@@ -250,7 +322,7 @@ a {
   }
 
   .nav {
-    width: min(700px, calc(100% - 48px));
+    width: min(var(--inhalt-max), calc(100% - var(--inhalt-rand)));
     gap: 18px;
   }
 
@@ -265,7 +337,7 @@ a {
   }
 
   .references {
-    width: min(760px, calc(100vw - 48px));
+    width: 100%;
     margin-top: 44px;
   }
 
@@ -811,4 +883,86 @@ a {
     width: 178px;
   }
 
+}
+
+/* Bildergalerie -----------------------------------------------------------
+   Sie steht nicht zur Zierde da. Auf dieser Seite gab es genau ein Bild,
+   und in der Google-Bildersuche taucht deshalb praktisch nichts auf. Was
+   die Bildersuche liest, ist nicht das Bild selbst, sondern der Alt-Text,
+   die Bildunterschrift und der Dateiname - deshalb hat hier jedes Foto
+   alle drei, und der Dateiname trägt den Namen statt einer Zahl.
+
+   Die Unterschrift ist absichtlich SICHTBAR und nicht nur ein Attribut:
+   ein Text, den ein Besucher liest, wiegt schwerer als einer, der nur für
+   Maschinen dasteht - und er hält die Beschreibung ehrlich.             */
+.bilder-vorwort {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin: 0 0 22px;
+}
+
+.foto {
+  margin: 0;
+  min-width: 0;
+}
+
+.foto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--nav-bg);
+  display: block;
+}
+
+.foto figcaption {
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.h2-zusatz { color: var(--muted); font-weight: 400; }
+
+@media (max-width: 640px) {
+  .fotos { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .foto figcaption { font-size: 12px; }
+}
+
+/* Das Video ---------------------------------------------------------------
+   Es liegt bewusst auf der eigenen Adresse statt auf YouTube: ein Video, das
+   hier liegt, zahlt auf diese Seite ein statt auf einen fremden Kanal - und
+   es setzt keine fremden Kekse, was zu einer Seite passt, die damit wirbt,
+   keine zu setzen.                                                        */
+.film {
+  margin: 26px 0 0;
+}
+
+.film video {
+  /* Auf die native Breite gedeckelt statt auf die Spaltenbreite gezogen.
+
+     Die Datei ist 832 px breit (so hat WhatsApp sie ausgegeben). Über die
+     volle Spalte von 1050 px gezogen, rechnet der Browser 26 Prozent dazu,
+     die es nicht gibt - das Bild wird weich, ohne dass ein Detail
+     hinzukommt. Kleiner und scharf schlägt gross und matschig. */
+  width: min(100%, 832px);
+  height: auto;
+  aspect-ratio: 832 / 448;
+  border-radius: 6px;
+  background: var(--nav-bg-dark);
+  display: block;
+}
+
+.film figcaption {
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
 }

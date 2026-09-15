@@ -60,7 +60,7 @@
           "givenName": "Elias",
           "familyName": "Conrad",
           "url": "https://www.eliasconrad.eu/",
-          "image": "https://www.eliasconrad.eu/assets/elias-profile.jpg",
+          "image": { "@id": "https://www.eliasconrad.eu/#portraet" },
           "jobTitle": ["Gründer", "Webentwickler"],
           "description": "Baut Marken-Websites und digitale Güter für lokale Unternehmen, Projekte und persönliche Marken.",
           "email": "mailto:hallo@eliasconrad.eu",
@@ -79,6 +79,7 @@
           ],
           "knowsLanguage": ["de", "en"],
           "sameAs": [
+            "https://check.eliasconrad.eu",
             "https://instagram.com/eliascnrd",
             "https://www.linkedin.com/in/elias-conrad-b204303a0",
             "https://github.com/eliasconrad"
@@ -86,7 +87,34 @@
           "worksFor": [
             { "@id": "https://scooly.dev/#organisation" },
             { "@id": "https://formaworldwide.com/#forma" }
-          ]
+          ],
+          "founderOf": { "@id": "https://check.eliasconrad.eu/#organisation" }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://check.eliasconrad.eu/#organisation",
+          "name": "Elias Conrad Services",
+          "url": "https://check.eliasconrad.eu",
+          "description": "Websites und Marken für Unternehmen im deutschsprachigen Raum: Design, Branding und Entwicklung aus einer Hand, dazu ein kostenloser Website-Check mit 33 Prüfpunkten und einer Note von 0 bis 100.",
+          "founder": { "@id": "https://www.eliasconrad.eu/#elias" },
+          "numberOfEmployees": { "@type": "QuantitativeValue", "value": 2 },
+          "areaServed": ["DE", "AT", "CH"],
+          "knowsLanguage": ["de", "en"]
+        },
+        {
+          "@type": "ImageObject",
+          "@id": "https://www.eliasconrad.eu/#portraet",
+          "contentUrl": "https://www.eliasconrad.eu/assets/elias-profile.jpg",
+          "url": "https://www.eliasconrad.eu/assets/elias-profile.jpg",
+          "width": 342,
+          "height": 400,
+          "caption": "Elias Conrad, Gründer von Scooly und FORMA, aus Pfarrkirchen in Bayern.",
+          "name": "Elias Conrad",
+          "creditText": "Elias Conrad",
+          "representativeOfPage": true,
+          "about": { "@id": "https://www.eliasconrad.eu/#elias" },
+          "license": "https://www.eliasconrad.eu/",
+          "acquireLicensePage": "https://www.eliasconrad.eu/#kontakt"
         },
         {
           "@type": "WebSite",
@@ -309,25 +337,7 @@
       <section id="projects" class="references">
         <h2><span data-i18n data-de="Projekte, die ich gegründet habe" data-en="Projects I founded">Projekte, die ich gegründet habe</span> <a href="#aktuell" data-i18n data-de="(Aktuell)" data-en="(Current)">(Aktuell)</a></h2>
 
-        <article class="reference-item" id="forma">
-          <h3>FORMA</h3>
-          <p class="reference-links">
-            <a href="https://formaworldwide.com" rel="noreferrer">formaworldwide.com</a>
-            <span data-i18n
-              data-de="(Gründer - Marke: <a href='#brand'>Aufbau</a>, <a href='#digital'>digitale Güter</a>)"
-              data-en="(Founder - brand: <a href='#brand'>build</a>, <a href='#digital'>digital goods</a>)">(Gründer - Marke: <a href="#brand">Aufbau</a>, <a href="#digital">digitale Güter</a>)</span>
-          </p>
-          <p class="summary" data-i18n
-            data-de="<em>Zusammenfassung:</em> FORMA ist eine Skincare-Marke, die ich als Gründer aufbaue: eine cleane Produktlinie made in Europe, ohne Tierversuche und mit hohem Qualitätsanspruch. Die Marke verbindet Software x Skincare, um Routinen smarter, transparenter und zielgerichteter zu machen."
-            data-en="<em>Summary:</em> FORMA is a skincare brand I am building as its founder: a clean product line made in Europe, cruelty-free, and held to a high quality standard. The brand connects software x skincare to make routines smarter, more transparent, and more goal-oriented.">
-            <em>Zusammenfassung:</em> FORMA ist eine Skincare-Marke, die ich als Gründer aufbaue:
-            eine cleane Produktlinie made in Europe, ohne Tierversuche und mit hohem
-            Qualitätsanspruch. Die Marke verbindet Software x Skincare, um Routinen smarter,
-            transparenter und zielgerichteter zu machen.
-          </p>
-        </article>
-
-        <article class="reference-item" id="scooly">
+                <article class="reference-item" id="scooly">
           <h3>Scooly</h3>
           <p class="reference-links">
             <a href="https://scooly.dev" rel="noreferrer">scooly.dev</a>
@@ -363,6 +373,54 @@
             fertige Lösungen.
           </p>
         </article>
+
+        <article class="reference-item" id="services">
+          <h3>Elias Conrad Services</h3>
+          <p class="reference-links">
+            <a href="https://check.eliasconrad.eu" rel="noreferrer">check.eliasconrad.eu</a>
+            <span data-i18n
+              data-de="(Gr&uuml;nder - Design, Branding, Entwicklung; zu zweit)"
+              data-en="(Founder - design, branding, development; a team of two)">(Gr&uuml;nder - Design, Branding, Entwicklung; zu zweit)</span>
+          </p>
+          <p class="summary" data-i18n
+            data-de="<em>Zusammenfassung:</em> Elias Conrad Services baut Websites und Marken f&uuml;r Unternehmen im deutschsprachigen Raum - Design, Branding und Entwicklung aus einer Hand. Am Anfang steht ein kostenloser Check der bestehenden Seite: 33 Pr&uuml;fpunkte, eine Note von 0 bis 100 und die konkreten Hebel, ohne Termin und ohne Verpflichtung. Kommen &uuml;ber 75 Punkte heraus, sagen wir ausdr&uuml;cklich, dass eine neue Seite wenig bringen w&uuml;rde. Wir sind zu zweit: keine Agentur mit Zwischenebenen, sondern die Leute, die auch bauen."
+            data-en="<em>Summary:</em> Elias Conrad Services builds websites and brands for companies in the German-speaking market - design, branding, and development from one source. It starts with a free check of the existing site: 33 checkpoints, a score from 0 to 100, and the concrete levers, no appointment and no obligation. If it comes out above 75, we say plainly that a new site would not be worth it. There are two of us: not an agency with layers in between, but the people who actually build it.">
+            <em>Zusammenfassung:</em> Elias Conrad Services baut Websites und Marken f&uuml;r
+            Unternehmen im deutschsprachigen Raum - Design, Branding und Entwicklung aus einer
+            Hand. Am Anfang steht ein kostenloser Check der bestehenden Seite: 33 Pr&uuml;fpunkte,
+            eine Note von 0 bis 100 und die konkreten Hebel, ohne Termin und ohne Verpflichtung.
+            Kommen &uuml;ber 75 Punkte heraus, sagen wir ausdr&uuml;cklich, dass eine neue Seite
+            wenig bringen w&uuml;rde. Wir sind zu zweit: keine Agentur mit Zwischenebenen, sondern
+            die Leute, die auch bauen.
+          </p>
+        </article>
+
+        <article class="reference-item" id="forma">
+          <h3>FORMA <span class="kennzeichen kennzeichen-pause" data-i18n
+            data-de="Pausiert" data-en="Paused">Pausiert</span></h3>
+          <p class="reference-links">
+            <a href="https://formaworldwide.com" rel="noreferrer">formaworldwide.com</a>
+            <span data-i18n
+              data-de="(Gründer - Marke: <a href='#brand'>Aufbau</a>, <a href='#digital'>digitale Güter</a>)"
+              data-en="(Founder - brand: <a href='#brand'>build</a>, <a href='#digital'>digital goods</a>)">(Gründer - Marke: <a href="#brand">Aufbau</a>, <a href="#digital">digitale Güter</a>)</span>
+          </p>
+          <p class="summary" data-i18n
+            data-de="<em>Zusammenfassung:</em> FORMA ist eine Skincare-Marke, die ich als Gründer aufbaue: eine cleane Produktlinie made in Europe, ohne Tierversuche und mit hohem Qualitätsanspruch. Die Marke verbindet Software x Skincare, um Routinen smarter, transparenter und zielgerichteter zu machen."
+            data-en="<em>Summary:</em> FORMA is a skincare brand I am building as its founder: a clean product line made in Europe, cruelty-free, and held to a high quality standard. The brand connects software x skincare to make routines smarter, more transparent, and more goal-oriented.">
+            <em>Zusammenfassung:</em> FORMA ist eine Skincare-Marke, die ich als Gründer aufbaue:
+            eine cleane Produktlinie made in Europe, ohne Tierversuche und mit hohem
+            Qualitätsanspruch. Die Marke verbindet Software x Skincare, um Routinen smarter,
+            transparenter und zielgerichteter zu machen.
+          </p>
+        </article>
+      </section>
+
+
+      <section id="bilder" class="references">
+        <h2><span data-i18n data-de="Einblicke" data-en="Behind the scenes">Einblicke</span> <a href="bilder/" data-i18n data-de="(Bilder)" data-en="(Photos)">(Bilder)</a></h2>
+        <p class="summary" data-i18n
+          data-de="Wo und woran ich arbeite, und was daneben passiert - <a href='bilder/'>sieben Bilder und ein Video auf einer eigenen Seite</a>."
+          data-en="Where and what I work on, and what happens alongside it - <a href='bilder/'>seven photos and a video on their own page</a>.">Wo und woran ich arbeite, und was daneben passiert - <a href="bilder/">sieben Bilder und ein Video auf einer eigenen Seite</a>.</p>
       </section>
 
       <section id="aktivitaet" class="references" hidden>
