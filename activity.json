@@ -1,10 +1,22 @@
 {
-  "aktualisiert": "2026-09-15T11:48:15.071Z",
+  "aktualisiert": "2026-09-15T17:02:55.059Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 951,
+  "commitsGesamt": 953,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-15T12:04:26Z",
+      "anfang": "Der Türsteher ist weg - die …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-15T04:51:49Z",
+      "anfang": "Die Karteikarte war nie …"
+    },
     {
       "projekt": "scooly-status",
       "privat": false,
@@ -232,18 +244,6 @@
       "privat": true,
       "zeit": "2026-09-04T15:32:54Z",
       "anfang": "Eingefrorene App nach dem …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T15:18:15Z",
-      "anfang": "Aktionsmenü: Emoji-Reaktionen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T15:12:46Z",
-      "anfang": "Eigener \"Du verlässt …"
     }
   ]
 }
