@@ -13,15 +13,27 @@
   Der Dateiname zählt mit: `elias-conrad-pfarrkirchen.jpg` sagt etwas,
   `IMG_4821.jpg` nichts.
 -->
+<!--
+  NUR INDEXIERBARE ADRESSEN GEHOEREN HIER HINEIN.
+
+  Hier stand einmal `?lang=en` als eigener Eintrag, dazu hreflang-Paare.
+  Beides war falsch: Der Server liefert unter `?lang=en` byte-identisches
+  deutsches HTML, und die Adresse zeigte per canonical auf die deutsche
+  Seite zurueck. Die Search Console meldete sie deshalb am 15.09.2026 als
+  "Alternative Seite mit richtigem kanonischen Tag" - eine Adresse, die per
+  Bauart nie indexiert wird, in einer Datei, deren Zweck es ist, Google um
+  Indexierung zu bitten.
+
+  Wer hier eine Adresse eintraegt, die sich selbst wegkanonisiert, erzeugt
+  genau diesen Widerspruch. Also: nur Adressen, die auf sich selbst
+  kanonisch zeigen.
+-->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+       
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.eliasconrad.eu/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.eliasconrad.eu/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.eliasconrad.eu/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.eliasconrad.eu/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -36,18 +48,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.eliasconrad.eu/?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.eliasconrad.eu/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.eliasconrad.eu/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.eliasconrad.eu/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.eliasconrad.eu/bilder/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.eliasconrad.eu/bilder/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.eliasconrad.eu/bilder/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.eliasconrad.eu/bilder/"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>

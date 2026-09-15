@@ -15,10 +15,28 @@
     -->
     <title>Bilder von Elias Conrad - Gründer von Scooly</title>
     <meta name="description" content="Sieben Bilder und ein Video von Elias Conrad aus Pfarrkirchen: Arbeitsplatz, Entwicklung an Scooly, ein Tag mit dem Mitgründer, Alpen und Tennis.">
+    <!--
+      HIER STAND EINMAL hreflang - UND ZWAR FALSCH.
+
+      Die Angabe behauptete, unter `?lang=en` liege eine englische Fassung.
+      Sie liegt dort nicht: Der Server liefert unter beiden Adressen
+      byte-identisches deutsches HTML, die Uebersetzung macht erst das
+      Skript im Browser. Dazu zeigte `?lang=en` per canonical auf die
+      deutsche Seite zurueck.
+
+      Google verwirft ein hreflang-Paar, bei dem eine Seite sich selbst
+      wegkanonisiert. Die Search Console meldete beide Adressen am
+      15.09.2026 als "Alternative Seite mit richtigem kanonischen Tag" -
+      die englische Fassung konnte also nie indexiert werden, und die
+      Angabe war reine Behauptung.
+
+      WENN ENGLISCH WIRKLICH IN DEN INDEX SOLL, braucht es echte eigene
+      Adressen (`/en/`) mit fertig uebersetztem HTML im Quelltext, jede mit
+      canonical auf sich selbst. Dann - und nur dann - kommt hreflang
+      zurueck. Der Umschalter im Browser bleibt davon unberuehrt, der
+      funktioniert fuer Menschen weiter.
+    -->
     <link rel="canonical" href="https://www.eliasconrad.eu/bilder/">
-    <link rel="alternate" hreflang="de" href="https://www.eliasconrad.eu/bilder/">
-    <link rel="alternate" hreflang="en" href="https://www.eliasconrad.eu/bilder/?lang=en">
-    <link rel="alternate" hreflang="x-default" href="https://www.eliasconrad.eu/bilder/">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Bilder von Elias Conrad">
