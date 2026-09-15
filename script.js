@@ -11,8 +11,8 @@ const localTime = document.querySelector("[data-local-time]");
  * Skript gelaufen ist. Beide Stellen muessen zusammenpassen.
  */
 const metaCopy = {
-  de: "Elias Conrad aus Pfarrkirchen: Gründer von Scooly und FORMA. Baut Marken-Websites und digitale Güter für lokale Unternehmen, Projekte und persönliche Marken.",
-  en: "Elias Conrad from Pfarrkirchen, Germany: founder of Scooly and FORMA. Builds brand websites and digital goods for local businesses, projects, and personal brands.",
+  de: "Elias Conrad aus Pfarrkirchen: Gründer der Lern-App Scooly und von Elias Conrad Services. Baut Websites, Marken und digitale Produkte.",
+  en: "Elias Conrad from Pfarrkirchen, Germany: founder of the learning app Scooly and of Elias Conrad Services. Builds websites, brands and digital products.",
 };
 
 /*
