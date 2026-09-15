@@ -1,10 +1,52 @@
 {
-  "aktualisiert": "2026-09-15T17:02:55.059Z",
+  "aktualisiert": "2026-09-15T21:24:09.256Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 953,
+  "commitsGesamt": 960,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly-notes",
+      "privat": true,
+      "zeit": "2026-09-15T18:22:42Z",
+      "anfang": "Anleitung: Apple- und …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-15T17:51:28Z",
+      "anfang": "Crawl-Pfad zu check.eliasconra …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-15T17:46:07Z",
+      "anfang": "Vorschaubild fuer …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-15T17:29:01Z",
+      "anfang": "Zwoelf Titel und eine …"
+    },
+    {
+      "projekt": "scooly-notes",
+      "privat": true,
+      "zeit": "2026-09-15T17:21:21Z",
+      "anfang": "Xcode Cloud kann bauen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-15T17:16:32Z",
+      "anfang": "Gruender in den …"
+    },
+    {
+      "projekt": "scooly-notes",
+      "privat": true,
+      "zeit": "2026-09-15T17:02:15Z",
+      "anfang": "Bundle-Kennung ausgeschrieben …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -202,48 +244,6 @@
       "privat": true,
       "zeit": "2026-09-06T10:10:32Z",
       "anfang": "Die kleinen Sachen aus den …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T10:02:14Z",
-      "anfang": "Illustrationen für leere …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T09:51:58Z",
-      "anfang": "Die Serie wird sichtbar …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T09:45:58Z",
-      "anfang": "Serie, XP und Stufen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T09:36:36Z",
-      "anfang": "Leere Stellen zeigen jetzt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T09:34:34Z",
-      "anfang": "Bewegung bekommt eine …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T15:41:22Z",
-      "anfang": "Browser-Popup: an onDismiss …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-04T15:32:54Z",
-      "anfang": "Eingefrorene App nach dem …"
     }
   ]
 }
