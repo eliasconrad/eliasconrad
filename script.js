@@ -345,3 +345,173 @@ if (cookieHinweis && cookieSchliessen) {
     }
   });
 }
+
+/* Die kleine Schau bei "Einblicke" ----------------------------------------
+
+   Absichtlich schmal gehalten: Die Bilder stehen im HTML, das Skript
+   schiebt nur. Faellt es aus, bleibt ein Streifen, den man mit dem Finger
+   bewegt - das ist der Grund, warum hier `scrollTo` steht und nicht
+   `transform`.
+
+   Bei "Bewegung reduzieren" laeuft nichts von allein. Eine Schau, die
+   weiterspringt, waehrend jemand liest, ist genau das, was diese
+   Einstellung abstellen soll.                                            */
+function schauStarten() {
+  const schau = document.querySelector("[data-schau]");
+  if (!schau) return;
+
+  const spur = schau.querySelector("[data-schau-spur]");
+  const bilder = Array.from(schau.querySelectorAll(".schau-bild"));
+  const punkteFeld = schau.querySelector("[data-schau-punkte]");
+  const buFeld = schau.querySelector("[data-schau-bu]");
+  const zurueck = schau.querySelector("[data-schau-zurueck]");
+  const vor = schau.querySelector("[data-schau-vor]");
+  if (!spur || bilder.length === 0) return;
+
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* Wie viele Bilder gleichzeitig zu sehen sind, steht im Stylesheet und
+     haengt an der Fensterbreite. Statt die Zahl hier zu wiederholen, wird
+     sie gemessen - sonst laufen Punkte und Bilder auseinander, sobald
+     jemand am Umbruch dreht. */
+  function proBlick() {
+    const b = bilder[0].getBoundingClientRect().width;
+    if (!b) return 1;
+    return Math.max(1, Math.round(spur.clientWidth / b));
+  }
+
+  function seiten() {
+    return Math.max(1, bilder.length - proBlick() + 1);
+  }
+
+  /* Die Luecke steht im Stylesheet und aendert sich mit der Fensterbreite.
+     Sie wird deshalb ausgelesen statt geraten - eine geratene 14 laeuft auf
+     dem Telefon, wo 12 gilt, nach drei Bildern sichtbar aus dem Takt. */
+  function abstand() {
+    const b = bilder[0].getBoundingClientRect().width;
+    const l = parseFloat(getComputedStyle(spur).columnGap) || 0;
+    return b + l;
+  }
+
+  /* Wo die Schau steht, wird gemerkt und nicht aus `scrollLeft` abgelesen.
+
+     Zwei Gruende. Erstens meldet ein Browser das `scroll`-Ereignis nicht,
+     solange der Tab im Hintergrund liegt - die Anzeige stuende dann still,
+     waehrend die Bilder laengst weitergewandert sind. Zweitens hinkt
+     `scrollLeft` beim sanften Gleiten mehrere hundert Millisekunden
+     hinterher; die Punkte wuerden sichtbar nachklappern.
+
+     Ein Finger auf dem Trackpad meldet sich weiterhin ueber `scroll` - der
+     gemerkte Wert wird dann nachgezogen, nicht andersherum. */
+  let steht = 0;
+
+  function ausScrollPosition() {
+    const a = abstand();
+    if (!a) return 0;
+    return Math.min(seiten() - 1, Math.max(0, Math.round(spur.scrollLeft / a)));
+  }
+
+  function springe(i, sanft) {
+    steht = Math.min(seiten() - 1, Math.max(0, i));
+    spur.scrollTo({
+      left: steht * abstand(),
+      behavior: sanft && !ruhig.matches ? "smooth" : "auto",
+    });
+    anzeigen();
+  }
+
+  /* Die Punkte werden hier gebaut und nicht ins HTML geschrieben: Ohne
+     Skript gibt es nichts zu bedienen, also soll dort auch nichts stehen. */
+  function punkteBauen() {
+    if (!punkteFeld) return;
+    punkteFeld.innerHTML = "";
+    for (let i = 0; i < seiten(); i++) {
+      const p = document.createElement("button");
+      p.type = "button";
+      p.className = "schau-punkt";
+      const sprache = document.documentElement.lang === "en" ? "en" : "de";
+      p.setAttribute(
+        "aria-label",
+        sprache === "en" ? `Photo ${i + 1}` : `Bild ${i + 1}`,
+      );
+      p.addEventListener("click", () => {
+        selbstlaufAus();
+        springe(i, true);
+      });
+      punkteFeld.appendChild(p);
+    }
+  }
+
+  function anzeigen() {
+    const n = seiten();
+    const i = Math.min(steht, n - 1);
+
+    if (punkteFeld) {
+      Array.from(punkteFeld.children).forEach((p, k) =>
+        p.setAttribute("aria-current", k === i ? "true" : "false"),
+      );
+    }
+    if (zurueck) zurueck.disabled = i <= 0;
+    if (vor) vor.disabled = i >= n - 1;
+
+    /* Die Bildunterschrift gehoert zum ersten sichtbaren Bild und wechselt
+       mit der Sprachumschaltung mit - sie kommt deshalb aus dem Bild
+       selbst und nicht aus einer zweiten Liste, die veralten kann. */
+    if (buFeld) {
+      const sprache = document.documentElement.lang === "en" ? "en" : "de";
+      const bild = bilder[i] && bilder[i].querySelector("img");
+      if (bild) buFeld.innerHTML = bild.dataset[`bu${sprache === "en" ? "En" : "De"}`] || "";
+    }
+  }
+
+  let uhr = null;
+  function selbstlaufAn() {
+    if (ruhig.matches || uhr) return;
+    uhr = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      const n = seiten();
+      springe((steht + 1) % n, true);
+    }, 5200);
+  }
+  function selbstlaufAus() {
+    if (uhr) window.clearInterval(uhr);
+    uhr = null;
+  }
+
+  if (zurueck) zurueck.addEventListener("click", () => { selbstlaufAus(); springe(steht - 1, true); });
+  if (vor) vor.addEventListener("click", () => { selbstlaufAus(); springe(steht + 1, true); });
+
+  /* Wer selbst schiebt, will nicht weitergeschoben werden. */
+  spur.addEventListener("pointerdown", selbstlaufAus);
+  schau.addEventListener("mouseenter", selbstlaufAus);
+  schau.addEventListener("focusin", selbstlaufAus);
+
+  /* Von Hand geschoben: den gemerkten Stand nachziehen. */
+  let wartet = null;
+  spur.addEventListener("scroll", () => {
+    window.clearTimeout(wartet);
+    wartet = window.setTimeout(() => {
+      steht = ausScrollPosition();
+      anzeigen();
+    }, 90);
+  }, { passive: true });
+
+  /* Bei einer neuen Fensterbreite passen andere viele Bilder nebeneinander:
+     Punkte neu bauen und an die alte Stelle zurueckspringen, sonst steht
+     die Schau nach einem Drehen des Telefons zwischen zwei Bildern. */
+  window.addEventListener("resize", () => {
+    punkteBauen();
+    springe(Math.min(steht, seiten() - 1), false);
+  });
+
+  /* Die Sprachumschaltung tauscht Texte per innerHTML aus; die
+     Bildunterschrift haengt daran und muss danach neu gesetzt werden. */
+  const beobachter = new MutationObserver(anzeigen);
+  beobachter.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  punkteBauen();
+  anzeigen();
+  selbstlaufAn();
+}
+
+schauStarten();

@@ -49,6 +49,7 @@
       die Suchmaschine eine Person mit Belegen statt zwei gleichnamiger Textseiten. Alles hier
       steht so auch sichtbar auf der Seite; erfundene Angaben wuerden mehr schaden als nutzen.
     -->
+    <script>document.documentElement.classList.add("js")</script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -421,6 +422,66 @@
         <p class="summary" data-i18n
           data-de="Wo und woran ich arbeite, und was daneben passiert - <a href='bilder/'>sieben Bilder und ein Video auf einer eigenen Seite</a>."
           data-en="Where and what I work on, and what happens alongside it - <a href='bilder/'>seven photos and a video on their own page</a>.">Wo und woran ich arbeite, und was daneben passiert - <a href="bilder/">sieben Bilder und ein Video auf einer eigenen Seite</a>.</p>
+
+        <!--
+          Vier Bilder als kleine Schau.
+
+          Die Bilder stehen als echte <img> im Quelltext, nicht per Skript
+          nachgeladen. Das ist der Punkt: Die Bildersuche findet nur, was
+          im ausgelieferten HTML steht. Eine Schau, die ihre Bilder erst
+          baut, wenn jemand klickt, ist fuer Google eine leere Seite.
+
+          Ohne Skript bleibt es ein Streifen, den man schieben kann - die
+          Schau ist eine Zugabe, keine Bedingung. Und bei "Bewegung
+          reduzieren" laeuft nichts von allein weiter.
+        -->
+        <div class="schau" data-schau>
+          <div class="schau-rahmen">
+            <ul class="schau-spur" data-schau-spur>
+              <li class="schau-bild">
+                <img src="assets/fotos/elias-conrad-arbeitsplatz-setup.jpg"
+                     width="685" height="1200" loading="eager" decoding="async"
+                     alt="Arbeitsplatz mit Studio Display, MacBook und Tastatur auf dem Holzboden"
+                     data-bu-de="Der Arbeitsplatz, an dem das meiste entsteht."
+                     data-bu-en="The desk where most of it gets made.">
+              </li>
+              <li class="schau-bild">
+                <img src="assets/fotos/elias-conrad-scooly-entwicklung.jpg"
+                     width="900" height="1200" loading="lazy" decoding="async"
+                     alt="Studio Display mit zwei Entw&uuml;rfen der Scooly-App, daneben ein Whiteboard mit Notizen"
+                     data-bu-de="Zwei Entw&uuml;rfe der Scooly-App nebeneinander."
+                     data-bu-en="Two drafts of the Scooly app, side by side.">
+              </li>
+              <li class="schau-bild">
+                <img src="assets/fotos/elias-conrad-am-fenster-arbeiten.jpg"
+                     width="900" height="1200" loading="lazy" decoding="async"
+                     alt="Elias Conrad im Profil bei der Arbeit am MacBook am Fenster, mit Kopfh&ouml;rern"
+                     data-bu-de="Ein Nachmittag am Fenster."
+                     data-bu-en="An afternoon by the window.">
+              </li>
+              <li class="schau-bild">
+                <img src="assets/fotos/elias-conrad-berge-alpen.jpg"
+                     width="900" height="1200" loading="lazy" decoding="async"
+                     alt="Elias Conrad (Mitte) beim Wandern mit zwei Freunden auf einem Gipfel in den Alpen"
+                     data-bu-de="Und was daneben passiert - unterwegs in den Alpen."
+                     data-bu-en="And what happens alongside - out in the Alps.">
+              </li>
+            </ul>
+          </div>
+
+          <div class="schau-leiste">
+            <p class="schau-bu" data-schau-bu aria-live="polite"></p>
+            <div class="schau-knoepfe">
+              <div class="schau-punkte" data-schau-punkte></div>
+              <button type="button" class="schau-pfeil" data-schau-zurueck aria-label="Vorheriges Bild">
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="schau-pfeil" data-schau-vor aria-label="N&auml;chstes Bild">
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="aktivitaet" class="references" hidden>

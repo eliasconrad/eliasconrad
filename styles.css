@@ -966,3 +966,160 @@ a {
   line-height: 1.45;
   color: var(--muted);
 }
+
+/* Die kleine Schau auf der Startseite -------------------------------------
+
+   Zwei Bilder nebeneinander, geschoben statt geblendet. Ein Verlauf am
+   rechten Rand deutet an, dass da noch etwas kommt - ohne einen Pfeil, der
+   sich wichtig macht.
+
+   Gebaut auf `scroll-snap`, nicht auf `transform`. Der Unterschied zaehlt:
+   Ohne Skript bleibt ein Streifen, den man mit dem Finger oder dem
+   Trackpad schieben kann. Die Knoepfe sind eine Zugabe, keine Bedingung. */
+.schau {
+  margin: 26px 0 0;
+  display: grid;
+  gap: 14px;
+}
+
+.schau {
+  /* Wie viele Hochformate gleichzeitig zu sehen sind. Die Zahl steht hier
+     einmal und nicht in drei Rechnungen verteilt - das Skript misst sie
+     ohnehin am fertigen Kasten, statt sie zu kennen. */
+  --schau-zahl: 3;
+  --schau-luecke: 14px;
+}
+
+.schau-rahmen {
+  position: relative;
+  width: 100%;
+}
+
+.schau-spur {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% - (var(--schau-zahl) - 1) * var(--schau-luecke)) / var(--schau-zahl)
+  );
+  gap: var(--schau-luecke);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.schau-spur::-webkit-scrollbar { display: none; }
+
+.schau-bild {
+  margin: 0;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.schau-bild img {
+  width: 100%;
+  height: auto;
+  /* Quadrat, nicht das 3:4 der Bilderseite.
+
+     Die Vorlagen sind alle hochkant. Drei Hochformate nebeneinander sind
+     ueber 450 Pixel hoch und schieben den Rest der Seite weg - fuer einen
+     Einblick, der nur neugierig machen soll, ist das zu viel Platz. Der
+     quadratische Ausschnitt nimmt die Mitte, und in der Mitte steht bei
+     jedem dieser Bilder das, worum es geht. Ganz zu sehen sind sie auf
+     der Bilderseite, und genau dorthin zeigt der Text darueber. */
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--nav-bg);
+  display: block;
+}
+
+/* Die Leiste darunter: Bildunterschrift links, Bedienung rechts. */
+.schau-leiste {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 22px;
+}
+
+.schau-bu {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.schau-knoepfe {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.schau-punkte {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.schau-punkt {
+  width: 5px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft-line);
+  cursor: pointer;
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+.schau-punkt[aria-current="true"] {
+  background: var(--muted);
+  transform: scale(1.35);
+}
+
+.schau-pfeil {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--soft-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.schau-pfeil svg { width: 13px; height: 13px; }
+.schau-pfeil:hover { border-color: var(--muted); color: var(--text); }
+.schau-pfeil[disabled] { opacity: .35; cursor: default; }
+.schau-pfeil[disabled]:hover { border-color: var(--soft-line); color: var(--muted); }
+
+/* Ohne Skript gibt es nichts zu bedienen - dann auch keine Bedienung. */
+html:not(.js) .schau-knoepfe { display: none; }
+
+/* Schmaler wird die Spalte, weniger Bilder passen nebeneinander. Drei
+   Hochformate auf einem Telefon sind drei Briefmarken. */
+@media (max-width: 860px) {
+  .schau { --schau-zahl: 2; }
+}
+
+@media (max-width: 560px) {
+  .schau { --schau-zahl: 1; --schau-luecke: 12px; }
+  .schau-leiste { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* Bei "Bewegung reduzieren" laeuft nichts von allein weiter und nichts
+   gleitet - geschoben wird trotzdem, nur sofort. Das Abschalten des
+   Selbstlaufs steht im Skript, hier steht nur das Gleiten. */
+@media (prefers-reduced-motion: reduce) {
+  .schau-spur { scroll-behavior: auto; }
+  .schau-punkt { transition: none; }
+}
