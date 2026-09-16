@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- Vorlage für assets/og-karte.jpg (1200x630). Rendern:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+       --window-size=1200,630 --screenshot=og.png scripts/og-karte.html -->
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0a0a0a; }
+  .og { position: relative; width: 1200px; height: 630px; padding: 24px; box-sizing: border-box;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .og .zelle { aspect-ratio: auto; }
+  .links { padding: 56px 48px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .links h1 { margin: 0; font-size: 64px; line-height: 68px; font-weight: 600; letter-spacing: -1.6px; color: rgb(255 255 255 / .94); }
+  .links p { margin: 16px 0 0; font-size: 26px; line-height: 34px; color: rgb(255 255 255 / .5); }
+  .links .pille { margin-top: 32px; align-self: flex-start; font-size: 20px; line-height: 20px; padding: 14px 20px; }
+  .rechts { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; background: none; }
+  .rechts .zelle { position: relative; }
+  .portrait-gross { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: 50% 22%;
+                    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .rechts .kugel { width: 120px; height: 120px; margin: -60px 0 0 -60px; }
+  .rechts .kugel::before { animation: none; }
+  .zelle-kopf { font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="og">
+    <div class="zelle links">
+      <div class="zelle-kopf"><span>000</span><span>pfarrkirchen, de</span></div>
+      <h1>Elias Conrad</h1>
+      <p>Gründer von Scooly. Ich baue Websites, Marken und digitale Produkte.</p>
+      <span class="pille pille-hell">eliasconrad.eu</span>
+    </div>
+    <div class="rechts">
+      <div class="zelle"><div class="zelle-kopf"><span>001</span><span>ich</span></div>
+        <img class="portrait-gross" src="../assets/elias-profile.jpg" alt=""></div>
+      <div class="zelle"><div class="zelle-kopf"><span>002</span><span>scooly.dev</span></div>
+        <span class="kugel kugel-scooly"></span></div>
+      <div class="zelle"><div class="zelle-kopf"><span>003</span><span>services</span></div>
+        <span class="kugel kugel-services"></span></div>
+      <div class="zelle"><div class="zelle-kopf"><span>004</span><span>websites</span></div>
+        <span class="kugel kugel-web"></span></div>
+    </div>
+  </div>
+</body>
+</html>

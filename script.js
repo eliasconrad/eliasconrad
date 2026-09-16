@@ -1,7 +1,7 @@
-const languageSwitch = document.querySelector("[data-language-switch]");
+const sprachKnoepfe = document.querySelectorAll("[data-sprache]");
+const umschalter = document.querySelector(".umschalter");
 const translatableItems = document.querySelectorAll("[data-i18n]");
 const metaDescription = document.querySelector('meta[name="description"]');
-const menuToggle = document.querySelector(".menu-toggle");
 const localTime = document.querySelector("[data-local-time]");
 
 /*
@@ -24,11 +24,29 @@ const titleCopy = {
   en: "Elias Conrad - Founder of Scooly",
 };
 
+/* Die helle Flaeche im Umschalter gleitet unter den aktiven Knopf.
+   Gemessen statt geraten: "Deutsch" und "English" sind verschieden breit. */
+function umschalterSetzen() {
+  if (!umschalter) return;
+  const aktiv = umschalter.querySelector('[aria-pressed="true"]');
+  if (!aktiv) return;
+  umschalter.style.setProperty("--x", `${aktiv.offsetLeft}px`);
+  umschalter.style.setProperty("--breite", `${aktiv.offsetWidth}px`);
+}
+
+/* Themenseiten haben ihre Sprache fest im HTML (eigene Adresse je Sprache).
+   Dort schaltet der Umschalter die Seite, nicht den Text. */
+const festeSprache = document.documentElement.dataset.festeSprache || "";
+
 function setLanguage(language) {
   const nextLanguage = language === "en" ? "en" : "de";
 
+  if (festeSprache && nextLanguage !== festeSprache) return;
+
   document.documentElement.lang = nextLanguage;
-  document.title = titleCopy[nextLanguage];
+  if (document.querySelector('link[rel="canonical"][href="https://www.eliasconrad.eu/"]')) {
+    document.title = titleCopy[nextLanguage];
+  }
 
   if (metaDescription) {
     metaDescription.setAttribute("content", metaCopy[nextLanguage]);
@@ -41,13 +59,10 @@ function setLanguage(language) {
     }
   });
 
-  if (languageSwitch) {
-    languageSwitch.textContent = nextLanguage === "en" ? "EN / DE" : "DE / EN";
-    languageSwitch.setAttribute(
-      "aria-label",
-      nextLanguage === "en" ? "Switch to German" : "Auf Englisch umschalten",
-    );
-  }
+  sprachKnoepfe.forEach((knopf) => {
+    knopf.setAttribute("aria-pressed", String(knopf.dataset.sprache === nextLanguage));
+  });
+  umschalterSetzen();
 
   /*
    * Die Vorschau beim Teilen zieht aus den og-/twitter-Angaben, nicht aus <title>. Ohne diese
@@ -79,7 +94,11 @@ function setLanguage(language) {
     );
   }
 
-  localStorage.setItem("site-language", nextLanguage);
+  try {
+    localStorage.setItem("site-language", nextLanguage);
+  } catch (fehler) {
+    /* Gesperrter Speicher: Die Wahl gilt dann nur fuer diesen Besuch. */
+  }
 }
 
 /*
@@ -91,8 +110,18 @@ function setLanguage(language) {
  * die englische Fassung existiert fuer die Suche nicht.
  */
 const urlSprache = new URLSearchParams(location.search).get("lang");
-const savedLanguage = localStorage.getItem("site-language");
-setLanguage(urlSprache === "en" || urlSprache === "de" ? urlSprache : savedLanguage || "de");
+let savedLanguage = null;
+try {
+  savedLanguage = localStorage.getItem("site-language");
+} catch (fehler) {
+  /* Privates Fenster: dann Deutsch. */
+}
+// Themenseiten: die Adresse bestimmt die Sprache, nicht die gespeicherte Wahl -
+// sonst landet ein geteilter /en/-Link bei Leuten mit Deutsch auf der deutschen Seite.
+setLanguage(
+  festeSprache ||
+    (urlSprache === "en" || urlSprache === "de" ? urlSprache : savedLanguage || "de"),
+);
 
 /* ---------------------------------------------------------------------------
  * Alter in Stunden und Minuten
@@ -147,9 +176,23 @@ setInterval(() => {
   updateAlter();
 }, 1000);
 
-if (languageSwitch) {
-  languageSwitch.addEventListener("click", () => {
-    const nextLanguage = document.documentElement.lang === "de" ? "en" : "de";
+sprachKnoepfe.forEach((knopf) => {
+  knopf.addEventListener("click", () => {
+    const nextLanguage = knopf.dataset.sprache;
+    if (nextLanguage === document.documentElement.lang) return;
+
+    if (knopf.dataset.ziel) {
+      try {
+        localStorage.setItem("site-language", nextLanguage);
+      } catch (fehler) {
+        /* egal - die Adresse traegt die Sprache ohnehin */
+      }
+      // Erst die Flaeche gleiten lassen, dann wechseln.
+      sprachKnoepfe.forEach((k) => k.setAttribute("aria-pressed", String(k === knopf)));
+      umschalterSetzen();
+      window.setTimeout(() => { location.href = knopf.dataset.ziel; }, 220);
+      return;
+    }
     setLanguage(nextLanguage);
 
     // Die Adresse mitfuehren, damit ein geteilter Link die Sprache mitbringt, die der Absender
@@ -163,15 +206,14 @@ if (languageSwitch) {
     }
     history.replaceState(null, "", neueAdresse);
 
-    if (menuToggle) {
-      menuToggle.checked = false;
-    }
-
     zeigeAktivitaet();
     updateAlter();
   });
-}
+});
 
+// Die Schrift aendert die Knopfbreiten, sobald sie geladen ist.
+window.addEventListener("resize", umschalterSetzen);
+if (document.fonts) document.fonts.ready.then(umschalterSetzen);
 
 /* ---------------------------------------------------------------------------
  * Commit-Aktivität
@@ -346,172 +388,430 @@ if (cookieHinweis && cookieSchliessen) {
   });
 }
 
-/* Die kleine Schau bei "Einblicke" ----------------------------------------
+/* ---------------------------------------------------------------------------
+ * Mailadresse kopieren (die "npm i"-Pille des Vorbilds)
+ * ------------------------------------------------------------------------ */
 
-   Absichtlich schmal gehalten: Die Bilder stehen im HTML, das Skript
-   schiebt nur. Faellt es aus, bleibt ein Streifen, den man mit dem Finger
-   bewegt - das ist der Grund, warum hier `scrollTo` steht und nicht
-   `transform`.
-
-   Bei "Bewegung reduzieren" laeuft nichts von allein. Eine Schau, die
-   weiterspringt, waehrend jemand liest, ist genau das, was diese
-   Einstellung abstellen soll.                                            */
-function schauStarten() {
-  const schau = document.querySelector("[data-schau]");
-  if (!schau) return;
-
-  const spur = schau.querySelector("[data-schau-spur]");
-  const bilder = Array.from(schau.querySelectorAll(".schau-bild"));
-  const punkteFeld = schau.querySelector("[data-schau-punkte]");
-  const buFeld = schau.querySelector("[data-schau-bu]");
-  const zurueck = schau.querySelector("[data-schau-zurueck]");
-  const vor = schau.querySelector("[data-schau-vor]");
-  if (!spur || bilder.length === 0) return;
-
-  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  /* Wie viele Bilder gleichzeitig zu sehen sind, steht im Stylesheet und
-     haengt an der Fensterbreite. Statt die Zahl hier zu wiederholen, wird
-     sie gemessen - sonst laufen Punkte und Bilder auseinander, sobald
-     jemand am Umbruch dreht. */
-  function proBlick() {
-    const b = bilder[0].getBoundingClientRect().width;
-    if (!b) return 1;
-    return Math.max(1, Math.round(spur.clientWidth / b));
-  }
-
-  function seiten() {
-    return Math.max(1, bilder.length - proBlick() + 1);
-  }
-
-  /* Die Luecke steht im Stylesheet und aendert sich mit der Fensterbreite.
-     Sie wird deshalb ausgelesen statt geraten - eine geratene 14 laeuft auf
-     dem Telefon, wo 12 gilt, nach drei Bildern sichtbar aus dem Takt. */
-  function abstand() {
-    const b = bilder[0].getBoundingClientRect().width;
-    const l = parseFloat(getComputedStyle(spur).columnGap) || 0;
-    return b + l;
-  }
-
-  /* Wo die Schau steht, wird gemerkt und nicht aus `scrollLeft` abgelesen.
-
-     Zwei Gruende. Erstens meldet ein Browser das `scroll`-Ereignis nicht,
-     solange der Tab im Hintergrund liegt - die Anzeige stuende dann still,
-     waehrend die Bilder laengst weitergewandert sind. Zweitens hinkt
-     `scrollLeft` beim sanften Gleiten mehrere hundert Millisekunden
-     hinterher; die Punkte wuerden sichtbar nachklappern.
-
-     Ein Finger auf dem Trackpad meldet sich weiterhin ueber `scroll` - der
-     gemerkte Wert wird dann nachgezogen, nicht andersherum. */
-  let steht = 0;
-
-  function ausScrollPosition() {
-    const a = abstand();
-    if (!a) return 0;
-    return Math.min(seiten() - 1, Math.max(0, Math.round(spur.scrollLeft / a)));
-  }
-
-  function springe(i, sanft) {
-    steht = Math.min(seiten() - 1, Math.max(0, i));
-    spur.scrollTo({
-      left: steht * abstand(),
-      behavior: sanft && !ruhig.matches ? "smooth" : "auto",
-    });
-    anzeigen();
-  }
-
-  /* Die Punkte werden hier gebaut und nicht ins HTML geschrieben: Ohne
-     Skript gibt es nichts zu bedienen, also soll dort auch nichts stehen. */
-  function punkteBauen() {
-    if (!punkteFeld) return;
-    punkteFeld.innerHTML = "";
-    for (let i = 0; i < seiten(); i++) {
-      const p = document.createElement("button");
-      p.type = "button";
-      p.className = "schau-punkt";
-      const sprache = document.documentElement.lang === "en" ? "en" : "de";
-      p.setAttribute(
-        "aria-label",
-        sprache === "en" ? `Photo ${i + 1}` : `Bild ${i + 1}`,
-      );
-      p.addEventListener("click", () => {
-        selbstlaufAus();
-        springe(i, true);
-      });
-      punkteFeld.appendChild(p);
-    }
-  }
-
-  function anzeigen() {
-    const n = seiten();
-    const i = Math.min(steht, n - 1);
-
-    if (punkteFeld) {
-      Array.from(punkteFeld.children).forEach((p, k) =>
-        p.setAttribute("aria-current", k === i ? "true" : "false"),
-      );
-    }
-    if (zurueck) zurueck.disabled = i <= 0;
-    if (vor) vor.disabled = i >= n - 1;
-
-    /* Die Bildunterschrift gehoert zum ersten sichtbaren Bild und wechselt
-       mit der Sprachumschaltung mit - sie kommt deshalb aus dem Bild
-       selbst und nicht aus einer zweiten Liste, die veralten kann. */
-    if (buFeld) {
-      const sprache = document.documentElement.lang === "en" ? "en" : "de";
-      const bild = bilder[i] && bilder[i].querySelector("img");
-      if (bild) buFeld.innerHTML = bild.dataset[`bu${sprache === "en" ? "En" : "De"}`] || "";
-    }
-  }
-
+document.querySelectorAll("[data-kopieren]").forEach((knopf) => {
   let uhr = null;
-  function selbstlaufAn() {
-    if (ruhig.matches || uhr) return;
-    uhr = window.setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      const n = seiten();
-      springe((steht + 1) % n, true);
-    }, 5200);
-  }
-  function selbstlaufAus() {
-    if (uhr) window.clearInterval(uhr);
-    uhr = null;
-  }
-
-  if (zurueck) zurueck.addEventListener("click", () => { selbstlaufAus(); springe(steht - 1, true); });
-  if (vor) vor.addEventListener("click", () => { selbstlaufAus(); springe(steht + 1, true); });
-
-  /* Wer selbst schiebt, will nicht weitergeschoben werden. */
-  spur.addEventListener("pointerdown", selbstlaufAus);
-  schau.addEventListener("mouseenter", selbstlaufAus);
-  schau.addEventListener("focusin", selbstlaufAus);
-
-  /* Von Hand geschoben: den gemerkten Stand nachziehen. */
-  let wartet = null;
-  spur.addEventListener("scroll", () => {
-    window.clearTimeout(wartet);
-    wartet = window.setTimeout(() => {
-      steht = ausScrollPosition();
-      anzeigen();
-    }, 90);
-  }, { passive: true });
-
-  /* Bei einer neuen Fensterbreite passen andere viele Bilder nebeneinander:
-     Punkte neu bauen und an die alte Stelle zurueckspringen, sonst steht
-     die Schau nach einem Drehen des Telefons zwischen zwei Bildern. */
-  window.addEventListener("resize", () => {
-    punkteBauen();
-    springe(Math.min(steht, seiten() - 1), false);
+  knopf.addEventListener("click", async () => {
+    const text = knopf.dataset.kopieren;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (fehler) {
+      // Ohne Zwischenablage (http, alter Browser) bleibt der Weg ueber das Mailprogramm.
+      location.href = `mailto:${text}`;
+      return;
+    }
+    knopf.classList.add("kopiert");
+    window.clearTimeout(uhr);
+    uhr = window.setTimeout(() => knopf.classList.remove("kopiert"), 1600);
   });
+});
 
-  /* Die Sprachumschaltung tauscht Texte per innerHTML aus; die
-     Bildunterschrift haengt daran und muss danach neu gesetzt werden. */
-  const beobachter = new MutationObserver(anzeigen);
-  beobachter.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+/* ---------------------------------------------------------------------------
+ * Projektkarten öffnen einen Dialog.
+ *
+ * Der volle Text bleibt in der Karte stehen (die Suche liest ihn dort), der
+ * Dialog kopiert ihn nur. So gibt es eine Quelle, und die Sprachumschaltung
+ * muss nichts doppelt pflegen.
+ * ------------------------------------------------------------------------ */
 
-  punkteBauen();
-  anzeigen();
-  selbstlaufAn();
+const blatt = document.querySelector(".blatt:not(.inhalt-blatt)");
+let blattKarte = null;
+// Nur wer per Tastatur geöffnet hat, bekommt den Fokus danach zurück.
+let blattPerTastatur = false;
+
+function blattFuellen() {
+  if (!blatt || !blattKarte) return;
+  const k = blattKarte;
+  const q = (sel) => blatt.querySelector(sel);
+  const kopf = k.querySelectorAll(".zelle-kopf > *");
+  const quelle = kopf[1];
+
+  q("[data-blatt-nummer]").textContent = kopf[0] ? kopf[0].textContent : "";
+  q("[data-blatt-domain]").textContent = quelle ? quelle.textContent : "";
+  q("[data-blatt-titel]").innerHTML = k.querySelector(".projekt-fuss h3").innerHTML;
+  q("[data-blatt-rolle]").textContent = k.querySelector(".projekt-fuss p").textContent;
+  q("[data-blatt-text]").innerHTML = k.querySelector(".projekt-text p").innerHTML;
+
+  const kugel = q("[data-blatt-kugel]");
+  kugel.className = k.querySelector(".kugel").className;
+  kugel.style.filter = k.id === "forma" ? "saturate(0.7)" : "";
+
+  const link = q("[data-blatt-link]");
+  const ziel = quelle && quelle.getAttribute("href");
+  const extern = ziel && /^https?:/.test(ziel);
+  link.hidden = !ziel;
+  if (ziel) {
+    link.href = ziel;
+    if (extern) link.target = "_blank";
+    else link.removeAttribute("target");
+    link.innerHTML = `<span>${quelle.textContent}</span><svg class="pille-icon" aria-hidden="true"><use href="#i-arrow"/></svg>`;
+  }
+
+  const kanaele = q("[data-blatt-kanaele]");
+  const mini = k.querySelector(".mini-links");
+  kanaele.innerHTML = mini ? mini.innerHTML : "";
 }
 
-schauStarten();
+function blattAuf(karte) {
+  if (!blatt) return;
+  blattKarte = karte;
+  blattFuellen();
+  blatt.classList.remove("schliesst");
+  blatt.showModal();
+}
+
+function blattZu() {
+  if (!blatt || !blatt.open || blatt.classList.contains("schliesst")) return;
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (ruhig) {
+    blatt.close();
+    return;
+  }
+  blatt.classList.add("schliesst");
+  blatt.addEventListener("animationend", function fertig(e) {
+    if (e.target !== blatt) return;
+    blatt.removeEventListener("animationend", fertig);
+    blatt.classList.remove("schliesst");
+    blatt.close();
+  });
+}
+
+if (blatt) {
+  blatt.querySelector("[data-blatt-zu]").addEventListener("click", blattZu);
+
+  // Interner Link (z. B. "anfragen" -> #kontakt): erst schliessen, dann springen.
+  blatt.querySelector("[data-blatt-link]").addEventListener("click", (e) => {
+    const ziel = e.currentTarget.getAttribute("href") || "";
+    if (!ziel.startsWith("#")) return;
+    e.preventDefault();
+    blatt.close();
+    const el = document.getElementById(decodeURIComponent(ziel.slice(1)));
+    if (el) sanftScrollen(el.getBoundingClientRect().top + window.scrollY - KOPF_ABSTAND);
+  });
+
+  // Klick auf den Schleier ausserhalb des Blatts schliesst.
+  blatt.addEventListener("click", (e) => {
+    if (e.target === blatt) blattZu();
+  });
+
+  // Esc: eigene Ausblendung statt des harten Schliessens.
+  blatt.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    blattZu();
+  });
+
+  // Fokus zurück auf die Karte, von der man kam.
+  blatt.addEventListener("close", () => {
+    const zurueck = blattKarte && blattKarte.querySelector(".zelle-schalter");
+    if (zurueck && blattPerTastatur) zurueck.focus({ preventScroll: true });
+    blattPerTastatur = false;
+  });
+
+  // Sprachwechsel bei offenem Dialog: neu aus der (schon übersetzten) Karte füllen.
+  new MutationObserver(() => {
+    if (blatt.open) blattFuellen();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+}
+
+// Nur auf Touch-Geräten (Handy, iPad). Mit Maus zeigt die Karte den Text beim Drüberfahren.
+const mitMaus = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+document.querySelectorAll(".projekt").forEach((karte) => {
+  karte.addEventListener("click", (e) => {
+    if (mitMaus.matches || e.target.closest("a")) return;
+    blattPerTastatur = e.detail === 0;
+    blattAuf(karte);
+  });
+});
+
+// Wechselt ein Gerät den Eingabemodus (iPad mit Trackpad), soll kein Dialog offen hängen.
+mitMaus.addEventListener("change", () => {
+  if (mitMaus.matches && blatt && blatt.open) blatt.close();
+});
+
+/* ---------------------------------------------------------------------------
+ * Einlauf gestaffelt: jede Karte bekommt ihre Stelle als Verzoegerung.
+ * ------------------------------------------------------------------------ */
+
+document.querySelectorAll(".raster > .zelle").forEach((zelle, i) => {
+  zelle.style.setProperty("--i", String(Math.min(i, 12)));
+});
+
+/* ---------------------------------------------------------------------------
+ * Navigation: der Punkt, in dessen Bereich man gerade liest, leuchtet.
+ * ------------------------------------------------------------------------ */
+
+const navLinks = document.querySelectorAll("[data-nav]");
+const navZiele = [
+  ["home", document.querySelector(".held")],
+  ["projekte", document.querySelector("#scooly")],
+  ["einblicke", document.querySelector("#einblicke")],
+  ["fragen", document.querySelector("#fragen")],
+].filter(([, el]) => el);
+
+function navSetzen() {
+  const linie = window.innerHeight * 0.35;
+  let aktiv = "home";
+  navZiele.forEach(([name, el]) => {
+    if (el.getBoundingClientRect().top <= linie) aktiv = name;
+  });
+  navLinks.forEach((link) => {
+    if (link.dataset.nav === aktiv) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+if (navLinks.length) {
+  let wartet = false;
+  window.addEventListener("scroll", () => {
+    if (wartet) return;
+    wartet = true;
+    window.requestAnimationFrame(() => {
+      navSetzen();
+      wartet = false;
+    });
+  }, { passive: true });
+  navSetzen();
+}
+
+/* ---------------------------------------------------------------------------
+ * Weiches Scrollen zu Abschnitten.
+ *
+ * Nicht per CSS `scroll-behavior`: Das schaltet der Browser bei "Bewegung
+ * reduzieren" ab, und dann springt die Seite. Hier laeuft eine eigene Kurve
+ * (langsam an, langsam aus), deren Dauer mit der Strecke waechst. Bei
+ * reduzierter Bewegung wird sie nur kuerzer, nicht abgeschaltet.
+ * Ein Mausrad oder Finger unterbricht sofort - niemand soll gegen die Seite
+ * kaempfen muessen.
+ * ------------------------------------------------------------------------ */
+
+const KOPF_ABSTAND = 80;
+let scrollLauf = null;
+
+function sanftScrollen(zielY) {
+  const start = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const ziel = Math.max(0, Math.min(zielY, max));
+  const strecke = ziel - start;
+  if (Math.abs(strecke) < 2) return;
+
+  // Im Hintergrund-Tab laufen keine Animationsschritte - dann direkt hin.
+  if (document.hidden) {
+    window.scrollTo(0, ziel);
+    return;
+  }
+
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dauer = ruhig
+    ? 480
+    : Math.min(1200, Math.max(550, Math.abs(strecke) * 0.45));
+  const kurve = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  if (scrollLauf) cancelAnimationFrame(scrollLauf);
+  const beginn = performance.now();
+
+  function schritt(jetzt) {
+    const t = Math.min(1, (jetzt - beginn) / dauer);
+    window.scrollTo(0, start + strecke * kurve(t));
+    scrollLauf = t < 1 ? requestAnimationFrame(schritt) : null;
+  }
+  scrollLauf = requestAnimationFrame(schritt);
+}
+
+function scrollAbbrechen() {
+  if (scrollLauf) {
+    cancelAnimationFrame(scrollLauf);
+    scrollLauf = null;
+  }
+}
+["wheel", "touchstart", "keydown"].forEach((art) =>
+  window.addEventListener(art, scrollAbbrechen, { passive: true }),
+);
+
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"], a[href^="./#"]');
+  if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+  const hash = link.getAttribute("href").replace(/^\.\//, "");
+  if (hash === "#") return;
+
+  // getElementById statt querySelector: Wikipedia-Anker enthalten Punkte, Klammern & Co.
+  const ziel = hash === "#home" ? document.body : document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!ziel) return;
+
+  e.preventDefault();
+  const y = hash === "#home"
+    ? 0
+    : ziel.getBoundingClientRect().top + window.scrollY - KOPF_ABSTAND;
+  sanftScrollen(y);
+  history.replaceState(null, "", hash === "#home" ? location.pathname + location.search : hash);
+});
+
+/* ---------------------------------------------------------------------------
+ * Themenseiten: Inhaltsverzeichnis markiert den Abschnitt, in dem man liest.
+ * Auf schmalen Bildschirmen startet es zugeklappt und klappt nach einem
+ * Sprung wieder zu.
+ * ------------------------------------------------------------------------ */
+
+const inhalt = document.querySelector(".thema-inhalt");
+if (inhalt) {
+  const liste = inhalt.querySelector("details");
+  const schmal = window.matchMedia("(max-width: 999px)");
+  if (schmal.matches && liste) liste.open = false;
+
+  const links = Array.from(inhalt.querySelectorAll('a[href^="#"]'));
+  const koepfe = links
+    .map((a) => document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))))
+    .filter(Boolean);
+
+  inhalt.addEventListener("click", (e) => {
+    if (e.target.closest("a") && schmal.matches && liste) liste.open = false;
+  });
+
+  let wartet = false;
+  function markieren() {
+    wartet = false;
+    let aktiv = null;
+    for (const k of koepfe) {
+      if (k.getBoundingClientRect().top <= 120) aktiv = k;
+      else break;
+    }
+    links.forEach((a) => {
+      const an = aktiv && a.getAttribute("href") === `#${aktiv.id}`;
+      if (an) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    if (aktiv && !schmal.matches) {
+      const a = links.find((l) => l.getAttribute("aria-current"));
+      if (a) {
+        const r = a.getBoundingClientRect();
+        const box = inhalt.getBoundingClientRect();
+        if (r.top < box.top + 40 || r.bottom > box.bottom - 40) {
+          inhalt.scrollTop += r.top - box.top - box.height / 2;
+        }
+      }
+    }
+  }
+  window.addEventListener("scroll", () => {
+    if (!wartet) {
+      wartet = true;
+      requestAnimationFrame(markieren);
+    }
+  }, { passive: true });
+  markieren();
+}
+
+/* ---------------------------------------------------------------------------
+ * Themenseiten auf Handy und Tablet
+ *
+ * - "Inhalt"-Knopf im Dock oeffnet das Inhaltsverzeichnis als Blatt von unten
+ *   (das Verzeichnis oben ist nach dem ersten Scrollen ausser Reichweite).
+ * - Das Dock taucht beim Lesen nach unten weg und kommt beim Hochscrollen zurueck.
+ * - Duenne Leiste oben zeigt, wie weit man im Artikel ist.
+ * - Tabellen zeigen per weichem Rand, dass man seitlich wischen kann.
+ * ------------------------------------------------------------------------ */
+
+function dialogZu(dialog) {
+  if (!dialog.open || dialog.classList.contains("schliesst")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    dialog.close();
+    return;
+  }
+  dialog.classList.add("schliesst");
+  dialog.addEventListener("animationend", function fertig(e) {
+    if (e.target !== dialog) return;
+    dialog.removeEventListener("animationend", fertig);
+    dialog.classList.remove("schliesst");
+    dialog.close();
+  });
+}
+
+const inhaltBlatt = document.querySelector(".inhalt-blatt");
+if (inhaltBlatt) {
+  const auf = document.querySelector("[data-inhalt-auf]");
+  auf?.addEventListener("click", () => {
+    inhaltBlatt.classList.remove("schliesst");
+    inhaltBlatt.showModal();
+    // Den Abschnitt, in dem man gerade ist, markieren und in die Mitte holen.
+    const aktiv = document.querySelector('.thema-inhalt a[aria-current="true"]');
+    inhaltBlatt.querySelectorAll("a").forEach((a) => {
+      const an = aktiv && a.getAttribute("href") === aktiv.getAttribute("href");
+      if (an) {
+        a.setAttribute("aria-current", "true");
+        a.scrollIntoView({ block: "center" });
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    });
+  });
+  inhaltBlatt.querySelector("[data-inhalt-zu]").addEventListener("click", () => dialogZu(inhaltBlatt));
+  inhaltBlatt.addEventListener("click", (e) => {
+    if (e.target === inhaltBlatt) dialogZu(inhaltBlatt);
+  });
+  inhaltBlatt.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    dialogZu(inhaltBlatt);
+  });
+  // Sprung aus dem Blatt: sofort schliessen, dann weich scrollen.
+  inhaltBlatt.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    inhaltBlatt.close();
+    const ziel = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+    if (ziel) sanftScrollen(ziel.getBoundingClientRect().top + window.scrollY - KOPF_ABSTAND);
+  }, true);
+}
+
+const dock = document.querySelector(".dock");
+const fortschritt = document.querySelector("[data-fortschritt]");
+const artikelEl = document.querySelector(".artikel");
+if (dock && artikelEl) {
+  const schmalDock = window.matchMedia("(max-width: 999px)");
+  let letzteY = window.scrollY;
+  let wartetDock = false;
+
+  function lesen() {
+    wartetDock = false;
+    const y = window.scrollY;
+
+    if (fortschritt) {
+      const r = artikelEl.getBoundingClientRect();
+      const gesamt = r.height - window.innerHeight * 0.6;
+      const anteil = Math.min(1, Math.max(0, (-r.top + 80) / Math.max(1, gesamt)));
+      fortschritt.style.transform = `scaleX(${anteil})`;
+    }
+
+    if (schmalDock.matches && !scrollLauf) {
+      const runter = y > letzteY + 6;
+      const hoch = y < letzteY - 6;
+      const unten = y + window.innerHeight > document.documentElement.scrollHeight - 200;
+      if (runter && y > 320 && !unten) dock.classList.add("dock-weg");
+      else if (hoch || unten || y < 320) dock.classList.remove("dock-weg");
+    } else if (!schmalDock.matches) {
+      dock.classList.remove("dock-weg");
+    }
+    if (Math.abs(y - letzteY) > 6) letzteY = y;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!wartetDock) {
+      wartetDock = true;
+      requestAnimationFrame(lesen);
+    }
+  }, { passive: true });
+  lesen();
+}
+
+document.querySelectorAll(".artikel .tabelle").forEach((huelle) => {
+  function rand() {
+    const mehr = huelle.scrollWidth - huelle.clientWidth > 2;
+    huelle.classList.toggle("mehr-rechts", mehr && huelle.scrollLeft < huelle.scrollWidth - huelle.clientWidth - 2);
+    huelle.classList.toggle("mehr-links", mehr && huelle.scrollLeft > 2);
+  }
+  huelle.addEventListener("scroll", rand, { passive: true });
+  window.addEventListener("resize", rand);
+  rand();
+});
