@@ -1,10 +1,16 @@
 {
-  "aktualisiert": "2026-09-17T11:46:21.836Z",
+  "aktualisiert": "2026-09-17T17:02:51.616Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 960,
+  "commitsGesamt": 961,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-17T12:10:41Z",
+      "anfang": "Neue Website nach …"
+    },
     {
       "projekt": "scooly-notes",
       "privat": true,
@@ -238,12 +244,6 @@
       "privat": true,
       "zeit": "2026-09-06T10:30:41Z",
       "anfang": "Die Startseite wirft vier …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T10:10:32Z",
-      "anfang": "Die kleinen Sachen aus den …"
     }
   ]
 }
