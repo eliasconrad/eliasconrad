@@ -2811,3 +2811,170 @@ html {
     background: linear-gradient(var(--grund) 58%, rgb(10 10 10 / 0));
   }
 }
+
+/* --------------------------------------------------------------------------
+   Breite Projektkarte (games.eliasconrad.eu)
+   -------------------------------------------------------------------------- */
+
+.spiel-karte {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 2fr);
+  gap: 8px;
+  padding: 8px;
+}
+
+.spiel-buehne {
+  position: relative;
+  min-height: 300px;
+  border-radius: 14px;
+  background:
+    radial-gradient(60% 60% at 50% 50%, rgb(255 255 255 / 0.05), transparent 70%),
+    var(--w-04);
+}
+
+.spiel-buehne .kugel {
+  width: 132px;
+  height: 132px;
+  margin: -66px 0 0 -66px;
+}
+
+.kugel-games {
+  --k:
+    radial-gradient(circle at 26% 30%, #facc15 0 18%, transparent 52%),
+    radial-gradient(circle at 74% 30%, #22d3ee 0 18%, transparent 52%),
+    radial-gradient(circle at 30% 78%, #f43f5e 0 18%, transparent 52%),
+    radial-gradient(circle at 78% 78%, #4ade80 0 18%, transparent 52%),
+    radial-gradient(circle at 50% 52%, #fb923c 0 18%, transparent 52%),
+    #fde68a;
+}
+
+.spiel-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 44px 28px 24px 20px;
+}
+
+.spiel-etikett {
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 550;
+  color: var(--w-56);
+}
+
+.marker-neu {
+  margin: 0;
+  background: #3ddc84;
+  color: var(--grund);
+}
+
+.spiel-text h3 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 550;
+  letter-spacing: -0.4px;
+  color: var(--w-92);
+}
+
+.spiel-rolle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--w-40);
+}
+
+.spiel-beschreibung {
+  margin: 14px 0 0;
+  max-width: 620px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--w-72);
+  text-wrap: pretty;
+}
+
+.spiel-werte {
+  margin: 22px 0 24px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.spiel-werte li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--w-04);
+}
+
+.spiel-werte strong {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 550;
+  letter-spacing: -0.3px;
+  color: var(--w-92);
+  font-variant-numeric: tabular-nums;
+}
+
+.spiel-werte span {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--w-48);
+}
+
+.spiel-karte:hover .kugel {
+  transform: scale(1.08);
+}
+
+@media (max-width: 999px) {
+  .spiel-karte {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spiel-buehne {
+    min-height: 200px;
+    margin-top: 40px;
+  }
+
+  .spiel-text {
+    padding: 20px 16px 16px;
+  }
+}
+
+@media (max-width: 759px) {
+  .spiel-buehne {
+    min-height: 170px;
+    margin-top: 36px;
+  }
+
+  .spiel-buehne .kugel {
+    width: 100px;
+    height: 100px;
+    margin: -50px 0 0 -50px;
+  }
+
+  .spiel-werte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spiel-text h3 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .spiel-text .pille {
+    align-self: stretch;
+    justify-content: center;
+    padding: 14px 16px;
+  }
+}
