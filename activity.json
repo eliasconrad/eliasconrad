@@ -1,10 +1,16 @@
 {
-  "aktualisiert": "2026-09-20T16:10:50.812Z",
+  "aktualisiert": "2026-09-20T20:52:09.444Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 963,
+  "commitsGesamt": 964,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-20T18:45:18Z",
+      "anfang": "Notes-Bibliothek für den …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -238,12 +244,6 @@
       "privat": true,
       "zeit": "2026-09-06T11:04:40Z",
       "anfang": "Die Hausaufgabenseite: vier …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T10:49:15Z",
-      "anfang": "Karten liegen statt …"
     }
   ]
 }
