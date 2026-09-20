@@ -1,10 +1,22 @@
 {
-  "aktualisiert": "2026-09-20T04:57:22.680Z",
+  "aktualisiert": "2026-09-20T11:29:00.769Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 961,
+  "commitsGesamt": 963,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-20T10:44:20Z",
+      "anfang": "Eigene Kasse, Elternabo und …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-20T10:44:20Z",
+      "anfang": "Mitschriften: den …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -232,18 +244,6 @@
       "privat": true,
       "zeit": "2026-09-06T10:49:15Z",
       "anfang": "Karten liegen statt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T10:37:15Z",
-      "anfang": "Ein Strich für die ganze App …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T10:30:41Z",
-      "anfang": "Die Startseite wirft vier …"
     }
   ]
 }
