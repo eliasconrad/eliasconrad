@@ -1,10 +1,16 @@
 {
-  "aktualisiert": "2026-09-22T16:59:47.743Z",
+  "aktualisiert": "2026-09-22T21:22:17.700Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 969,
+  "commitsGesamt": 970,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-22T18:47:19Z",
+      "anfang": "Tighten usage budgets so Free …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -238,12 +244,6 @@
       "privat": true,
       "zeit": "2026-09-06T11:59:02Z",
       "anfang": "Die Prüfungs-Detailseite …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T11:52:02Z",
-      "anfang": "Die Regel gegen „Geschichte · …"
     }
   ]
 }
