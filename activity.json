@@ -1,10 +1,34 @@
 {
-  "aktualisiert": "2026-09-22T11:43:23.235Z",
+  "aktualisiert": "2026-09-22T16:59:47.743Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 965,
+  "commitsGesamt": 969,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-22T14:45:25Z",
+      "anfang": "Chat prüft Nachrichten und …"
+    },
+    {
+      "projekt": "scooly-admin",
+      "privat": true,
+      "zeit": "2026-09-22T12:46:02Z",
+      "anfang": "Name und E-Mail an der …"
+    },
+    {
+      "projekt": "scooly-admin",
+      "privat": true,
+      "zeit": "2026-09-22T12:40:38Z",
+      "anfang": "Offene Meldungen stehen auf …"
+    },
+    {
+      "projekt": "scooly-admin",
+      "privat": true,
+      "zeit": "2026-09-22T12:36:10Z",
+      "anfang": "Sicherheitsmeldungen in die …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -220,30 +244,6 @@
       "privat": true,
       "zeit": "2026-09-06T11:52:02Z",
       "anfang": "Die Regel gegen „Geschichte · …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T11:48:33Z",
-      "anfang": "Die Kernhandlung im …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T11:46:09Z",
-      "anfang": "Die Chatliste bekommt, was …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T11:41:33Z",
-      "anfang": "Materialien und Quizze …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T11:36:04Z",
-      "anfang": "Prüfungen und Lernstand …"
     }
   ]
 }
