@@ -1,10 +1,16 @@
 {
-  "aktualisiert": "2026-09-26T05:03:24.679Z",
+  "aktualisiert": "2026-09-26T11:29:03.968Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 970,
+  "commitsGesamt": 971,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-26T06:54:14Z",
+      "anfang": "Wiederholung, Papier für jede …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -238,12 +244,6 @@
       "privat": true,
       "zeit": "2026-09-06T12:02:11Z",
       "anfang": "Sprechen: der Satz erklärte …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T11:59:02Z",
-      "anfang": "Die Prüfungs-Detailseite …"
     }
   ]
 }
