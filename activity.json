@@ -1,10 +1,28 @@
 {
-  "aktualisiert": "2026-09-27T12:06:54.939Z",
+  "aktualisiert": "2026-09-27T17:00:19.974Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 974,
+  "commitsGesamt": 977,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T13:49:54Z",
+      "anfang": "Scooly Max abgeschafft …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T12:28:19Z",
+      "anfang": "Der Chat bietet Scooly …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T12:01:47Z",
+      "anfang": "9,99 Euro überall: AGB …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -226,24 +244,6 @@
       "privat": true,
       "zeit": "2026-09-06T21:01:32Z",
       "anfang": "Formeln setzen wieder - zwei …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T20:37:49Z",
-      "anfang": "Duolingos Lernpfad, eine …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T12:37:16Z",
-      "anfang": "Gamification, Teil 1: Die …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T12:21:54Z",
-      "anfang": "Onboarding: die eigene Regel …"
     }
   ]
 }
