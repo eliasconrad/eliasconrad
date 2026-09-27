@@ -1,10 +1,28 @@
 {
-  "aktualisiert": "2026-09-27T05:22:12.078Z",
+  "aktualisiert": "2026-09-27T12:06:54.939Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 971,
+  "commitsGesamt": 974,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T11:04:28Z",
+      "anfang": "Der Kaufknopf konnte nie …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T10:43:49Z",
+      "anfang": "Die Pro-Spalte auf der …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T10:37:11Z",
+      "anfang": "Tarife, Recht, Zeitzone …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -226,24 +244,6 @@
       "privat": true,
       "zeit": "2026-09-06T12:21:54Z",
       "anfang": "Onboarding: die eigene Regel …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T12:17:18Z",
-      "anfang": "Ein Datenbank-Datum in der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T12:11:50Z",
-      "anfang": "Ein Schalter, der erst nach …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T12:02:11Z",
-      "anfang": "Sprechen: der Satz erklärte …"
     }
   ]
 }
