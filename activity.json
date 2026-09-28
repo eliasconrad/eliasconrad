@@ -1,10 +1,64 @@
 {
-  "aktualisiert": "2026-09-27T21:23:44.432Z",
+  "aktualisiert": "2026-09-28T05:28:17.711Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 977,
+  "commitsGesamt": 986,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T21:50:52Z",
+      "anfang": "Sentry scharf schalten …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T21:27:45Z",
+      "anfang": "Aufräumen ohne pg_cron: eine …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T20:59:08Z",
+      "anfang": "SQL: Anlegen und Takten …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T20:54:11Z",
+      "anfang": "Stripe: jedes Ereignis …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T20:49:52Z",
+      "anfang": "Serverfehler gingen im …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T20:29:19Z",
+      "anfang": "usage_events: der fehlende …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T20:25:47Z",
+      "anfang": "Das Meldungs-Dashboard fehlte …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T20:08:50Z",
+      "anfang": "App-Store-Prüfung: keine …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-27T19:35:36Z",
+      "anfang": "KI-Zustimmung und Antwort …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -190,60 +244,6 @@
       "privat": true,
       "zeit": "2026-09-13T18:48:34Z",
       "anfang": "Die SwiftUI-App ist die App …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-13T18:15:49Z",
-      "anfang": "checkpoint before …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-07T12:39:13Z",
-      "anfang": "Hochladen ging seit dem …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-07T11:22:19Z",
-      "anfang": "Kacheln wachsen mit der …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-07T11:20:54Z",
-      "anfang": "App-Aufnahmen im …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-07T08:46:06Z",
-      "anfang": "Herunterziehen holt den Stand …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T21:16:43Z",
-      "anfang": "Ohne Konto wird nicht gekauft …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T21:09:40Z",
-      "anfang": "SQL-Prüfer: fünf …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T21:07:26Z",
-      "anfang": "Welche SQL-Dateien wirklich …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-06T21:01:32Z",
-      "anfang": "Formeln setzen wieder - zwei …"
     }
   ]
 }
