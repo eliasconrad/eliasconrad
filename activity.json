@@ -1,10 +1,46 @@
 {
-  "aktualisiert": "2026-09-28T05:28:17.711Z",
+  "aktualisiert": "2026-09-28T14:01:21.706Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 986,
+  "commitsGesamt": 992,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-28T11:44:07Z",
+      "anfang": "Der Fehler-Bot schweigt nach …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-28T11:23:04Z",
+      "anfang": "„fix\" startet einen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-28T08:08:13Z",
+      "anfang": "Auf eine Fehlermeldung mit …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-28T06:46:49Z",
+      "anfang": "Fehlermeldungen an einen …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-28T06:18:32Z",
+      "anfang": "Sentry: EU-Adresse …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-28T05:37:13Z",
+      "anfang": "Sentry-Quellkarten: Kürzel …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -208,42 +244,6 @@
       "privat": true,
       "zeit": "2026-09-15T12:04:26Z",
       "anfang": "Der Türsteher ist weg - die …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-15T04:51:49Z",
-      "anfang": "Die Karteikarte war nie …"
-    },
-    {
-      "projekt": "scooly-status",
-      "privat": false,
-      "zeit": "2026-09-14T09:27:57Z",
-      "anfang": "Der Wächter kennt das …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-14T08:50:44Z",
-      "anfang": "Der Türsteher hört auf elias …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-14T08:50:43Z",
-      "anfang": "Der Türsteher: die Website …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-13T19:35:57Z",
-      "anfang": "Der Bauzaun fällt - samt …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-13T18:48:34Z",
-      "anfang": "Die SwiftUI-App ist die App …"
     }
   ]
 }
