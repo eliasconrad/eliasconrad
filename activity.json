@@ -1,10 +1,22 @@
 {
-  "aktualisiert": "2026-09-28T14:01:21.706Z",
+  "aktualisiert": "2026-09-28T23:18:56.464Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 992,
+  "commitsGesamt": 994,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-28T17:27:52Z",
+      "anfang": "Eine Terminliste ist …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-28T14:21:44Z",
+      "anfang": "HEIC annehmen und umwandeln …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -232,18 +244,6 @@
       "privat": true,
       "zeit": "2026-09-15T17:16:32Z",
       "anfang": "Gruender in den …"
-    },
-    {
-      "projekt": "scooly-notes",
-      "privat": true,
-      "zeit": "2026-09-15T17:02:15Z",
-      "anfang": "Bundle-Kennung ausgeschrieben …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-15T12:04:26Z",
-      "anfang": "Der Türsteher ist weg - die …"
     }
   ]
 }
