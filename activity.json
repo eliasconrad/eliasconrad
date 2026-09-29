@@ -1,10 +1,28 @@
 {
-  "aktualisiert": "2026-09-28T23:18:56.464Z",
+  "aktualisiert": "2026-09-29T05:47:37.301Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 994,
+  "commitsGesamt": 997,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-29T05:31:52Z",
+      "anfang": "Karten und Quiz: sagen, wenn …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-29T05:24:25Z",
+      "anfang": "Die KI fasst zusammen, was …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-29T05:20:30Z",
+      "anfang": "Vokabelliste als …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -226,24 +244,6 @@
       "privat": true,
       "zeit": "2026-09-15T17:46:07Z",
       "anfang": "Vorschaubild fuer …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-15T17:29:01Z",
-      "anfang": "Zwoelf Titel und eine …"
-    },
-    {
-      "projekt": "scooly-notes",
-      "privat": true,
-      "zeit": "2026-09-15T17:21:21Z",
-      "anfang": "Xcode Cloud kann bauen …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-15T17:16:32Z",
-      "anfang": "Gruender in den …"
     }
   ]
 }
