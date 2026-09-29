@@ -1,10 +1,34 @@
 {
-  "aktualisiert": "2026-09-29T05:47:37.301Z",
+  "aktualisiert": "2026-09-29T12:57:51.723Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 997,
+  "commitsGesamt": 1001,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-29T10:43:30Z",
+      "anfang": "Ein Modellausfall ist kein …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-29T06:37:39Z",
+      "anfang": "Testprüfung Mathe 9 …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-29T05:54:33Z",
+      "anfang": "Der Lernpfad gruppiert nach …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-09-29T05:41:11Z",
+      "anfang": "Messreihe: wie gut liest die …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -220,30 +244,6 @@
       "privat": true,
       "zeit": "2026-09-20T10:44:20Z",
       "anfang": "Mitschriften: den …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-17T12:10:41Z",
-      "anfang": "Neue Website nach …"
-    },
-    {
-      "projekt": "scooly-notes",
-      "privat": true,
-      "zeit": "2026-09-15T18:22:42Z",
-      "anfang": "Anleitung: Apple- und …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-15T17:51:28Z",
-      "anfang": "Crawl-Pfad zu check.eliasconra …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-15T17:46:07Z",
-      "anfang": "Vorschaubild fuer …"
     }
   ]
 }
