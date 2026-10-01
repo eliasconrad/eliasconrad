@@ -1,10 +1,22 @@
 {
-  "aktualisiert": "2026-10-01T13:22:22.156Z",
+  "aktualisiert": "2026-10-01T22:43:41.653Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 1001,
+  "commitsGesamt": 1003,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-01T19:55:52Z",
+      "anfang": "Apex-Weiterleitung entfernt …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-01T19:49:37Z",
+      "anfang": "Apex-Weiterleitung: internen …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -232,18 +244,6 @@
       "privat": true,
       "zeit": "2026-09-20T18:45:18Z",
       "anfang": "Notes-Bibliothek für den …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-20T10:44:20Z",
-      "anfang": "Eigene Kasse, Elternabo und …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-20T10:44:20Z",
-      "anfang": "Mitschriften: den …"
     }
   ]
 }
