@@ -1,10 +1,22 @@
 {
-  "aktualisiert": "2026-10-02T05:42:54.418Z",
+  "aktualisiert": "2026-10-02T12:41:01.766Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 1003,
+  "commitsGesamt": 1005,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-02T08:48:54Z",
+      "anfang": "Karteikarten-Import aus …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-02T07:29:32Z",
+      "anfang": "Einwilligung Art. 8 …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -232,18 +244,6 @@
       "privat": true,
       "zeit": "2026-09-22T12:36:10Z",
       "anfang": "Sicherheitsmeldungen in die …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-22T09:39:51Z",
-      "anfang": "Next.js auf 16.3.5 …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-20T18:45:18Z",
-      "anfang": "Notes-Bibliothek für den …"
     }
   ]
 }
