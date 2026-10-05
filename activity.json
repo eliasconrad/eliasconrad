@@ -1,10 +1,22 @@
 {
-  "aktualisiert": "2026-10-04T21:31:21.288Z",
+  "aktualisiert": "2026-10-05T05:46:22.307Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 1013,
+  "commitsGesamt": 1015,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-05T05:36:50Z",
+      "anfang": "Zeichen: Gesicht steht …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-05T05:16:05Z",
+      "anfang": "E-Mail-Bestätigung mit zwei …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -232,18 +244,6 @@
       "privat": true,
       "zeit": "2026-09-27T12:28:19Z",
       "anfang": "Der Chat bietet Scooly …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-27T12:01:47Z",
-      "anfang": "9,99 Euro überall: AGB …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-27T11:04:28Z",
-      "anfang": "Der Kaufknopf konnte nie …"
     }
   ]
 }
