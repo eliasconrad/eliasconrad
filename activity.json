@@ -1,10 +1,28 @@
 {
-  "aktualisiert": "2026-10-05T05:46:22.307Z",
+  "aktualisiert": "2026-10-05T14:46:35.934Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 1015,
+  "commitsGesamt": 1018,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-05T06:13:36Z",
+      "anfang": "\"Später bestätigen\" geht …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-05T06:13:21Z",
+      "anfang": "iPad: 44 Punkt für den …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-05T06:13:08Z",
+      "anfang": "Zeichen: das Gesicht so gross …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -226,24 +244,6 @@
       "privat": true,
       "zeit": "2026-09-27T20:08:50Z",
       "anfang": "App-Store-Prüfung: keine …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-27T19:35:36Z",
-      "anfang": "KI-Zustimmung und Antwort …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-27T13:49:54Z",
-      "anfang": "Scooly Max abgeschafft …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-27T12:28:19Z",
-      "anfang": "Der Chat bietet Scooly …"
     }
   ]
 }
