@@ -1,10 +1,16 @@
 {
-  "aktualisiert": "2026-10-08T13:35:29.330Z",
+  "aktualisiert": "2026-10-08T23:23:31.636Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 985,
+  "commitsGesamt": 986,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-08T18:27:19Z",
+      "anfang": "Live-Quiz-Backend für …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -238,12 +244,6 @@
       "privat": true,
       "zeit": "2026-09-27T20:25:47Z",
       "anfang": "Das Meldungs-Dashboard fehlte …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-27T20:08:50Z",
-      "anfang": "App-Store-Prüfung: keine …"
     }
   ]
 }
