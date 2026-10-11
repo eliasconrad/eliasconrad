@@ -1,10 +1,22 @@
 {
-  "aktualisiert": "2026-10-11T05:52:08.116Z",
+  "aktualisiert": "2026-10-11T12:55:32.255Z",
   "zeitraumTage": 90,
-  "commitsGesamt": 977,
+  "commitsGesamt": 970,
   "projekteGesamt": 6,
   "zeigt": 40,
   "eintraege": [
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-11T11:01:15Z",
+      "anfang": "YouTube-Transkript …"
+    },
+    {
+      "projekt": "scooly",
+      "privat": true,
+      "zeit": "2026-10-11T11:01:03Z",
+      "anfang": "Sessions auch ohne …"
+    },
     {
       "projekt": "scooly",
       "privat": true,
@@ -232,18 +244,6 @@
       "privat": true,
       "zeit": "2026-09-27T20:49:52Z",
       "anfang": "Serverfehler gingen im …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-27T20:29:19Z",
-      "anfang": "usage_events: der fehlende …"
-    },
-    {
-      "projekt": "scooly",
-      "privat": true,
-      "zeit": "2026-09-27T20:25:47Z",
-      "anfang": "Das Meldungs-Dashboard fehlte …"
     }
   ]
 }
