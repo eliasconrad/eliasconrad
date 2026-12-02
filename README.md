@@ -15,11 +15,6 @@ I build agentic infrastructure and the products on top of it: AI agents, the mem
 
 <br clear="right">
 
-## By the numbers
-
-| 3,687 | 141 | 169 | 6 months |
-| :---: | :---: | :---: | :---: |
-| contributions | days with commits | commits on the busiest day | since the first commit |
 
 ## Now shipping
 
@@ -33,24 +28,9 @@ I build agentic infrastructure and the products on top of it: AI agents, the mem
 - **Cue** · a desktop app to plan, script and publish social media content for a brand
 - **Client websites** · rebuilt business websites from WordPress to fast static sites, with SEO and privacy built in
 
-## The story so far
 
 <img src="./assets/timeline.svg" width="100%" alt="Timeline from web design to Halograph">
 
-Before 2026 I designed websites: layouts, brands, copy, the whole look and feel for businesses. In **May 2026** I started building software myself and opened this GitHub account on May 10. Everything here happened since then.
-
-Three months later my first iOS app was on TestFlight. By September it had its own backend, payments through the App Store, a website and a waitlist, all running on Cloudflare. In October I started running several AI agents in parallel, each on its own task, with me reviewing everything. In November I built Halograph, agentic infrastructure that gives every AI agent the same memory, because explaining my own projects to AI over and over again was the slowest part of my day.
-
-Most of my code is written together with AI agents. That does not make it less mine. It means I spend my time on the parts that matter: what to build, how it should feel, and whether it is safe to ship.
-
-## How I work
-
-- **Ship it, then make it great.** A real build in someone's hands beats a perfect plan.
-- **Measure, don't guess.** If I claim something works, there is a test, a number or a screenshot behind it.
-- **Privacy is architecture.** Least privilege, data that stays where it belongs, secrets that never touch the client.
-- **One person, many agents.** I run several AI agents in parallel and review everything they do.
-- **Open where it counts.** Open-weight models, open skills, open protocols like MCP. I want to own my stack, not rent it.
-- **Native feel or nothing.** Motion, haptics and copy get as much attention as the backend.
 
 ## Shipping log
 
