@@ -1,43 +1,24 @@
-<img src="./assets/hero.svg" width="100%" alt="Elias Conrad. I build products with AI. From idea to App Store, fast.">
-<img src="./assets/tagline.svg" width="100%" alt="Now building: agentic infrastructure, open-weight models, iOS apps, memory for AI agents">
+<a href="https://eliasconrad.eu"><img src="./assets/scene.svg" width="100%" alt="Elias. Pfarrkirchen at night: every lit window in the town is a day I shipped code in the last year."></a>
 
-I build agentic infrastructure and the products on top of it: AI agents, the memory and tools they need to be useful, and the apps people actually use. I run open-weight models in production, I build with several agents at once, and honestly, I think this whole AI game is the most exciting thing happening right now. I decide what gets built, the agents help me build it fast, and I own the result: design, security, data, launch.
+I build products with AI, from idea to App Store, fast. Right now that means agentic infrastructure, iOS apps and [OpenPassword](https://github.com/eliasconrad/openpassword), the free, open-source alternative to 1Password.
 
-[**Website**](https://eliasconrad.eu) · [Instagram](https://instagram.com/eliascnrd) · [Halograph](https://github.com/eliasconrad/halograph-skills)
+I decide what gets built, my agents help me build it fast, and I own the result: design, security, data, launch.
 
-<img src="./assets/elias.jpg" align="right" width="300" alt="Elias Conrad coding at his laptop">
+<p><a href="https://x.com/eliascnrd"><img src="./assets/btn-x.svg" height="30" alt="X: @eliascnrd"></a>&nbsp;<a href="https://instagram.com/eliascnrd"><img src="./assets/btn-instagram.svg" height="30" alt="Instagram: @eliascnrd"></a>&nbsp;<a href="https://eliasconrad.eu"><img src="./assets/btn-website.svg" height="30" alt="Website: eliasconrad.eu"></a>&nbsp;<a href="https://apps.eliasconrad.eu"><img src="./assets/btn-apps.svg" height="30" alt="All my apps"></a></p>
 
-**About** · Founder, based in Germany. Before May 2026 I designed websites for businesses. Now I build agentic infrastructure, iOS apps, web apps and the servers behind them, with several AI agents running in parallel and me reviewing everything they ship. I care about the details people feel: speed, motion, copy. Privacy and security are part of the product, not an afterthought.
+**Building**
 
-**Right now** · Building **Halograph**, agentic infrastructure that gives every AI agent the same memory, and shipping iOS apps with a team of AI agents.
+- [OpenPassword](https://github.com/eliasconrad/openpassword) · the free, open-source alternative to 1Password, built for you and your AI agents
+- [Scooly](https://apps.eliasconrad.eu/scooly/) · AI learning app for students
+- [Mute](https://apps.eliasconrad.eu/mute/) · focus blocker for Mac and iPhone
+- [Halograph](https://github.com/eliasconrad/halograph-skills) · agentic infrastructure, one memory for every AI agent
+
+**About**
+
+- Founder from Pfarrkirchen, Bavaria. Before May 2026 I designed websites for businesses.
+- I build with several AI agents in parallel and review everything they ship.
+- I care about the details people feel: speed, motion, copy. Privacy and security are part of the product.
 
 **Ask me about** · Agentic infrastructure · Open-weight models in production · MCP · Shipping with AI agents · SwiftUI · Cloudflare Workers
 
-<br clear="right">
-
-
-## Now shipping
-
-<p>
-<a href="https://github.com/eliasconrad/halograph-skills"><img src="./assets/card-halograph.svg" width="49%" alt="Halograph: agentic infrastructure, one memory for every AI agent"></a>
-<a href="https://eliasconrad.github.io/facet/"><img src="./assets/card-facet.svg" width="49%" alt="Facet: a focus blocker for the Mac"></a>
-</p>
-
-## Also built
-
-- **Cue** · a desktop app to plan, script and publish social media content for a brand
-- **Client websites** · rebuilt business websites from WordPress to fast static sites, with SEO and privacy built in
-
-
-<img src="./assets/timeline.svg" width="100%" alt="Timeline from web design to Halograph">
-
-
-## Shipping log
-
-<img src="./assets/shipping.svg" width="100%" alt="Contributions per month since May 2026">
-
-3,687 contributions on 141 days since May 2026, most of them in private repositories. Busiest day: September 1, with 169.
-
----
-
-<p align="center"><sub>Building something interesting? Say hi on <a href="https://instagram.com/eliascnrd">Instagram</a> or through <a href="https://eliasconrad.eu">eliasconrad.eu</a>.</sub></p>
+<sub>The town above redraws itself every day from my GitHub contributions. The windows light up brighter on the days I shipped more.</sub>
