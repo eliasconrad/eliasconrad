@@ -1,4 +1,4 @@
-<a href="https://eliasconrad.eu"><img src="./assets/scene.svg" width="100%" alt="Elias. The Stadtplatz of Pfarrkirchen at night with the Gartlberg church on the hill. Every window is a day I shipped code in the last year."></a>
+<a href="https://eliasconrad.eu"><img src="./assets/scene.svg" width="100%" alt="Elias. Pfarrkirchen at night, seen from the Rott meadows, with the floodlit Gartlberg church on the hill. Every light in the town is a day I shipped code in the last year."></a>
 
 I'm Elias, founder and developer from Pfarrkirchen, Germany. I see myself as a part-time designer, part-time engineer, and developer. Right now I'm working on Scooly and combining all of my skills to create stunning mascot animations.
 
@@ -31,4 +31,4 @@ In 12 months I want both Scooly and Buddy to reach at least 1 million users.
 
 ---
 
-*The town above redraws itself every day from my GitHub contributions. Every window on the Stadtplatz is one day of my last year, and it shines brighter the more I shipped. Drawn after photos from Wikimedia Commons ([references](tools/scene/REFERENCES.md)).*
+*That's Pfarrkirchen at night, made from a real photo of my town. It redraws itself every day from my GitHub contributions: every light in the town is one day of my last year, and it shines brighter the more I shipped. Photo: Konrad Lackerbeck, CC BY-SA 3.0 ([references](tools/scene/REFERENCES.md)).*

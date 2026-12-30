@@ -1,9 +1,11 @@
-// Renders the profile hero: the Stadtplatz of Pfarrkirchen at blue hour, with the floodlit
-// Wallfahrtskirche on the Gartlberg behind it. Every window on the Stadtplatz is one day of
-// my last year on GitHub: dark when I shipped nothing, brighter the more I shipped.
-// Drawn after photos on Wikimedia Commons (see tools/scene/REFERENCES.md).
+// Renders the profile hero: Pfarrkirchen at night, seen from the Rott meadows, with the
+// floodlit Wallfahrtskirche on the Gartlberg. The landscape is a real panorama photo
+// (tools/scene/landscape.png, see REFERENCES.md) turned into night pixels. Every light in
+// the town is one day of my last year on GitHub: dark when I shipped nothing, brighter the
+// more I shipped.
 // Usage: GITHUB_TOKEN=... node tools/scene/render.mjs   (writes assets/scene.svg + buttons)
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { inflateSync, deflateSync, crc32 } from 'node:zlib';
 import { FONT, HERO } from './font.mjs';
 
 const W = 576, H = 276, LOGIN = 'eliasconrad';
@@ -121,165 +123,133 @@ function text(s, x, y, c, put = set) {
   }
 }
 
-// ---------- hills ----------
-// The Gartlberg rises on the right; low wooded hills on the left.
-const hillY = x => Math.round(178 - 30 * Math.exp(-((x - 470) ** 2) / 7000) + 3 * Math.sin(x / 23) + 2 * Math.sin(x / 9 + 1));
-function hills() {
-  for (let x = 0; x < W; x++) {
-    const far = Math.round(176 + 4 * Math.sin(x / 41 + 0.5) + 2 * Math.sin(x / 17));
-    for (let y = far; y < H; y++) set(x, y, '#1a2a5c');
-    const top = hillY(x);
-    for (let y = top; y < H; y++) set(x, y, y - top < 2 ? '#1d3160' : '#132147');
+// ---------- PNG in / out ----------
+function readPNG(file) {
+  const b = readFileSync(file); let o = 8, w, h, ct, idat = [];
+  while (o < b.length) {
+    const len = b.readUInt32BE(o), type = b.toString('ascii', o + 4, o + 8), d = b.subarray(o + 8, o + 8 + len);
+    if (type === 'IHDR') { w = d.readUInt32BE(0); h = d.readUInt32BE(4); ct = d[9]; if (d[8] !== 8 || d[12]) throw new Error('need 8-bit, non-interlaced PNG'); }
+    if (type === 'IDAT') idat.push(d);
+    o += 12 + len;
   }
-  // tree crowns along the ridge
-  for (let n = 0; n < 160; n++) {
-    const x = Math.floor(rnd() * W), top = hillY(x), r = 2 + Math.floor(rnd() * 3);
-    for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (i * i + j * j <= r * r) set(x + i, top + 1 + j, j < 0 && i < 0 ? '#1b2d5c' : '#10203f');
+  const bpp = { 2: 3, 6: 4 }[ct]; if (!bpp) throw new Error(`PNG color type ${ct} not supported`);
+  const raw = inflateSync(Buffer.concat(idat)), stride = w * bpp, out = Buffer.alloc(w * h * 4);
+  let prev = Buffer.alloc(stride);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)], line = Buffer.from(raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)));
+    for (let i = 0; i < stride; i++) {
+      const a = i >= bpp ? line[i - bpp] : 0, up = prev[i], c = i >= bpp ? prev[i - bpp] : 0;
+      const p = a + up - c, pa = Math.abs(p - a), pb = Math.abs(p - up), pc = Math.abs(p - c);
+      line[i] = (line[i] + [0, a, up, (a + up) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? up : c][f]) & 255;
+    }
+    for (let x = 0; x < w; x++) for (let k = 0; k < 4; k++) out[(y * w + x) * 4 + k] = k < bpp ? line[x * bpp + k] : 255;
+    prev = line;
+  }
+  return { w, h, data: out };
+}
+function writePNG(rgb, w, h) {
+  const chunk = (type, d) => { const l = Buffer.alloc(4); l.writeUInt32BE(d.length); const td = Buffer.concat([Buffer.from(type), d]); const c = Buffer.alloc(4); c.writeUInt32BE(crc32(td)); return Buffer.concat([l, td, c]); };
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 2;
+  const raw = Buffer.alloc(h * (w * 3 + 1));
+  for (let y = 0; y < h; y++) { raw[y * (w * 3 + 1)] = y ? 2 : 0; for (let i = 0; i < w * 3; i++) raw[y * (w * 3 + 1) + 1 + i] = (rgb[y * w * 3 + i] - (y ? rgb[(y - 1) * w * 3 + i] : 0)) & 255; }
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
+}
+
+// ---------- the panorama at night ----------
+const NIGHT = ['#04071a', '#070b21', '#0a1029', '#0e1532', '#121b3c', '#172246', '#1d2a52', '#24335f', '#2c3d6c', '#36487a', '#425489', '#506197', '#606ea3', '#7480b2'];
+const LEAF = ['#050d18', '#08131f', '#0c1a27', '#112230', '#172b39'];
+const ROOF = ['#1c1426', '#281b30', '#36233a', '#452c44'];
+const PAL = [...NIGHT, ...LEAF, ...ROOF].map(hex);
+function quantize(c, x, y) {
+  let a = 0, b = 0, da = 1e9, db = 1e9;
+  for (let i = 0; i < PAL.length; i++) {
+    const d = (PAL[i][0] - c[0]) ** 2 + (PAL[i][1] - c[1]) ** 2 + (PAL[i][2] - c[2]) ** 2;
+    if (d < da) { db = da; b = a; da = d; a = i; } else if (d < db) { db = d; b = i; }
+  }
+  const t = Math.sqrt(da) / (Math.sqrt(da) + Math.sqrt(db) + 1e-6);
+  return toHex(PAL[dither(x, y, t) ? b : a]);
+}
+const lum = (r, g, b) => (0.3 * r + 0.59 * g + 0.11 * b) / 255;
+const isLeaf = (r, g, b) => g > r + 6 && g >= b - 6;
+
+function landscape(LY) {
+  const { w, h, data } = readPNG(new URL('landscape.png', import.meta.url));
+  if (w !== W) throw new Error(`landscape.png must be ${W} px wide`);
+  const src = (x, y) => data.subarray((y * w + x) * 4, (y * w + x) * 4 + 4);
+  const top = new Array(W).fill(h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < W; x++) {
+    const [r, g, b, a] = src(x, y);
+    if (a < 128) continue;
+    top[x] = Math.min(top[x], y);
+    const L = lum(r, g, b), leaf = isLeaf(r, g, b), roof = r > g + 45 && r > b + 35;
+    const moonlit = 0.03 + 0.85 * L ** 1.9 + 0.08 * (1 - (y / h));
+    const base = hex(mix('#05081c', '#7a86b6', Math.min(1, moonlit)));
+    const tint = leaf ? [-6, 2, -2] : roof ? [10, -6, -4] : [0, 0, 0];
+    set(x, LY + y, quantize(base.map((v, i) => v + tint[i] * (0.6 + L)), x, LY + y));
+  }
+  return { src, top, h };
+}
+
+// The Wallfahrtskirche on the Gartlberg, floodlit, drawn where it stands in the photo:
+// two slim towers with onion domes on the left, the long red-roofed nave to the right.
+function gartlberg(x, base) {
+  const W1 = '#fff2d2', Y1 = '#f2cb6b', Y2 = '#c99a46', DOME = '#3b6d66', DOME_L = '#5c9a8c', ROOF = '#b5573a', ROOF_D = '#8a3f2e';
+  rect(x + 5, base - 9, 22, 9, Y1); rect(x + 5, base - 9, 22, 1, W1);
+  for (let i = 0; i < 4; i++) rect(x + 9 + i * 5, base - 6, 1, 2, '#7a5a2a');
+  for (let j = 0; j < 4; j++) rect(x + 4 + j, base - 13 + j, 24 - j * 2, 1, j ? ROOF : ROOF_D);
+  for (const tx of [x, x + 5]) {
+    rect(tx, base - 22, 4, 22, Y1); rect(tx, base - 22, 1, 22, W1); rect(tx + 3, base - 22, 1, 22, Y2);
+    rect(tx + 1, base - 17, 2, 3, '#5a3f22');
+    rect(tx, base - 24, 4, 2, DOME); rect(tx + 1, base - 26, 2, 2, DOME); set(tx + 1, base - 25, DOME_L);
+    set(tx + 1, base - 27, Y1); set(tx + 1, base - 28, W1); set(tx + 1, base - 29, W1); set(tx, base - 28, W1); set(tx + 2, base - 28, W1);
+  }
+  return [x - 2, base - 30, x + 28, base + 1];
+}
+function halo(cx, cy, R) {
+  for (let y = cy - R; y <= cy + R; y++) for (let x = cx - R; x <= cx + R; x++) {
+    const d = Math.hypot(x - cx, (y - cy) * 1.5) / R;
+    if (d >= 1 || x < 0 || y < 0 || x >= W || y >= H) continue;
+    const c = px[y * W + x];
+    if (c && dither(x, y, (1 - d) ** 1.6)) px[y * W + x] = mix(c, '#e3bd72', 0.1 + 0.25 * (1 - d));
   }
 }
 
-// ---------- churches (floodlit) ----------
-const YEL = '#f2cb6b', YEL_S = '#c99a46', YEL_D = '#9b7334', WHITE = '#fff2d2', WHITE_S = '#d9c9a6';
-const TEAL = '#5c9a8c', TEAL_S = '#3b6d66', TEAL_D = '#2a4f4c', DARK = '#2b2030', ROOF = '#7a3b2c';
-
-function onion(cx, top, w) {
-  // dome, lantern, small bulb and cross, from bottom (top) up
-  const rows = [[w - 2], [w], [w + 2], [w + 2], [w + 2], [w + 2], [w], [w - 2], [w - 4], [w - 6], [3], [3]];
-  rows.forEach(([rw], i) => {
-    const y = top - 1 - i, x = cx - Math.floor(rw / 2);
-    for (let k = 0; k < rw; k++) set(x + k, y, k < rw * 0.35 ? TEAL : k > rw * 0.75 ? TEAL_D : TEAL_S);
-  });
-  const lt = top - 13;
-  rect(cx - 2, lt - 4, 4, 4, YEL); set(cx - 1, lt - 3, DARK); set(cx, lt - 3, DARK);
-  rect(cx - 2, lt - 6, 4, 2, TEAL); rect(cx - 1, lt - 7, 2, 1, TEAL_S);
-  rect(cx, lt - 11, 1, 4, '#ffe6a0'); rect(cx - 1, lt - 10, 3, 1, '#ffe6a0');
-}
-
-function tower(x, base, w, h, stages) {
-  rect(x, base - h, w, h, YEL);
-  rect(x + w - 2, base - h, 2, h, YEL_S);
-  rect(x, base - h, 1, h, WHITE_S);
-  const stageH = Math.floor(h / stages);
-  for (let s = 0; s < stages; s++) {
-    const y = base - h + s * stageH;
-    rect(x - 1, y, w + 2, 1, WHITE);
-    const cx = x + Math.floor(w / 2);
-    if (s === 0) { rect(cx - 1, y + 3, 2, 4, DARK); }
-    else if (s === 1) { for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) if (i * i + j * j <= 5) set(cx + i - (w % 2 ? 0 : 0), y + 5 + j, j * j + i * i <= 1 ? DARK : WHITE); }
-    else rect(cx - 1, y + 3, 2, 5, DARK);
+// One light per day, scattered over the houses of the town.
+const LEVEL = { FIRST_QUARTILE: '#9a6c2a', SECOND_QUARTILE: '#d99a3a', THIRD_QUARTILE: '#f8cc6a', FOURTH_QUARTILE: '#fff3c4' };
+function townLights(L0, days, avoid) {
+  const { src, top, h } = L0, cand = [];
+  for (let y = 0; y < h - 22; y++) for (let x = 2; x < W - 2; x++) {
+    const [r, g, b, a] = src(x, y);
+    if (a < 128 || y < top[x] + 3 || isLeaf(r, g, b) || lum(r, g, b) < 0.5) continue;
+    if (LY + y > 248 || avoid.some(bx => inBox(x, LY + y, bx))) continue;
+    cand.push([x, LY + y]);
   }
-  rect(x - 1, base - h - 2, w + 2, 2, WHITE);
-  onion(x + Math.floor(w / 2), base - h - 2, w + 2);
-}
-
-function gartlberg(cx, base) {
-  // floodlight halo on the hill
-  for (let y = base - 78; y < base - 4; y++) for (let x = cx - 44; x < cx + 44; x++) {
-    const d = ((x - cx) / 44) ** 2 + ((y - base + 20) / 50) ** 2;
-    if (d < 1 && dither(x, y, (1 - d) * 0.35)) set(x, y, '#3a4d86');
+  for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
+  const taken = new Set(), spots = [];
+  for (const [x, y] of cand) {
+    if (spots.length === days.length) break;
+    let free = true;
+    for (let j = -1; j <= 1 && free; j++) for (let i = -2; i <= 2; i++) if (taken.has((y + j) * W + x + i)) { free = false; break; }
+    if (!free) continue;
+    taken.add(y * W + x); spots.push([x, y]);
   }
-  // nave going back on the right with a red roof
-  rect(cx + 6, base - 26, 30, 26, YEL_S);
-  for (let i = 0; i < 30; i++) rect(cx + 6 + i, base - 33 + Math.floor(Math.abs(i - 15) / 3), 1, 7 - Math.floor(Math.abs(i - 15) / 3), ROOF);
-  for (let k = 0; k < 4; k++) { rect(cx + 11 + k * 6, base - 19, 2, 5, DARK); }
-  for (let k = 0; k < 4; k++) rect(cx + 9 + k * 6, base - 26, 1, 26, YEL_D);
-  // west facade between the towers, with gable
-  rect(cx - 10, base - 34, 20, 34, YEL);
-  for (let i = 0; i < 20; i++) rect(cx - 10 + i, base - 40 + Math.floor(Math.abs(i - 10) / 1.7), 1, 6 - Math.floor(Math.abs(i - 10) / 1.7), YEL);
-  rect(cx - 10, base - 35, 20, 1, WHITE);
-  rect(cx - 3, base - 12, 6, 12, DARK); rect(cx - 2, base - 13, 4, 1, DARK); // portal
-  for (const ox of [-6, 5]) rect(cx + ox, base - 27, 1, 6, DARK);
-  rect(cx - 1, base - 31, 2, 2, DARK); // oculus
-  // two towers in front
-  tower(cx - 22, base, 12, 58, 3);
-  tower(cx + 10, base, 12, 58, 3);
-  // trees on the Gartlberg in front of the church base
-  for (let n = 0; n < 26; n++) {
-    const x = cx - 40 + Math.floor(rnd() * 82), r = 2 + Math.floor(rnd() * 3), y = base - 1 + Math.floor(rnd() * 4);
-    for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (i * i + j * j <= r * r) set(x + i, y + j, j < 0 && i < 0 ? '#1b2d5c' : '#10203f');
-  }
-}
-
-function parishTower(x, base) {
-  tower(x, base, 9, 64, 4);
-}
-
-// ---------- the Stadtplatz: one window per day ----------
-const FACADES = ['#e9c66d', '#9fc8b2', '#d9794d', '#e8b4a8', '#efe1b9', '#a9c3d6', '#e0a45a', '#c9d79a'];
-const NIGHT = '#1b2550';
-const LEVEL = { NONE: '#1a2142', FIRST_QUARTILE: '#8a6526', SECOND_QUARTILE: '#d08f2f', THIRD_QUARTILE: '#f6c259', FOURTH_QUARTILE: '#fff0bb' };
-
-function stadtplatz(days, lamps) {
-  const ground = 252, arcade = 14, storey = 11, storeys = 3;
-  const facadeBottom = ground - arcade, facadeTop = facadeBottom - storeys * storey;
-  const cols = Math.ceil(days.length / 3);
-  const houses = [];
-  for (let c = 0; c < cols;) { const n = Math.min(cols - c, 3 + Math.floor(rnd() * 4)); houses.push([c, n]); c += n; }
-  const colW = 4;
-  const totalW = houses.reduce((s, [, n]) => s + n * colW + 2, 0) - 1;
-  let x = Math.round((W - totalW) / 2);
-  const light = (px_, py) => {
-    let best = 0;
-    for (const lx of lamps) { const d = Math.hypot(px_ - lx, (py - ground) * 1.6); best = Math.max(best, 1 - d / 70); }
-    return Math.max(0, best);
-  };
+  if (spots.length < days.length) throw new Error(`only ${spots.length} light spots for ${days.length} days`);
   const flick = [], glow = [];
-  let prev = -1;
-  houses.forEach(([c0, n], hi) => {
-    let fi; do { fi = Math.floor(rnd() * FACADES.length); } while (fi === prev); prev = fi;
-    const base = FACADES[fi], w = n * colW + 1;
-    const tones = [mix(base, NIGHT, 0.72), mix(base, NIGHT, 0.55), mix(base, NIGHT, 0.36), mix(base, NIGHT, 0.2)];
-    const attic = 4 + Math.floor(rnd() * 4), top = facadeTop - attic;
-    // facade, lit from the lamps below
-    for (let yy = top; yy < ground; yy++) for (let xx = x; xx < x + w; xx++) {
-      set(xx, yy, tones[Math.min(3, Math.floor(light(xx, yy) * 3.6))]);
-    }
-    // Inn-Salzach top: straight parapet, some with a curved centre
-    const cornice = mix('#fff2d2', NIGHT, 0.5);
-    rect(x - 1, top, w + 2, 1, cornice);
-    if (rnd() < 0.45) {
-      const cw = Math.min(w - 4, 12), cx0 = x + Math.floor((w - cw) / 2);
-      for (let i = 0; i < cw; i++) { const hgt = Math.round(4 * Math.sin((i + 0.5) / cw * Math.PI)); rect(cx0 + i, top - hgt, 1, hgt, tones[0]); set(cx0 + i, top - hgt, cornice); }
-    }
-    for (let s = 0; s <= storeys; s++) rect(x, facadeTop + s * storey - 1, w, 1, mix('#fff2d2', NIGHT, 0.62));
-    // windows: day i of the year sits in column floor(i/3), storey i%3
-    for (let k = 0; k < n; k++) for (let s = 0; s < storeys; s++) {
-      const idx = (c0 + k) * 3 + s, day = days[idx];
-      const wx = x + 2 + k * colW, wy = facadeTop + s * storey + 2;
-      rect(wx - 1, wy - 1, 4, 7, mix('#fff2d2', NIGHT, 0.6)); // frame
-      if (!day) { rect(wx, wy, 2, 5, '#161c38'); continue; }
-      const c = LEVEL[day.contributionLevel] || LEVEL.NONE;
-      rect(wx, wy, 2, 5, c);
-      if (day.contributionLevel !== 'NONE') set(wx, wy + 2, mix(c, '#000000', 0.25)); // mullion
-      if (day.contributionLevel === 'FOURTH_QUARTILE') glow.push([wx - 1, wy - 1, 4, 7]);
-      if (day.contributionLevel !== 'NONE' && rnd() < 0.05) flick.push([wx, wy, 2, 5]);
-    }
-    // arcades on the ground floor; some shops still lit
-    for (let ax = x + 1; ax + 5 <= x + w - 1; ax += 7) {
-      const shop = rnd() < 0.4 ? '#c98a3a' : '#0f1430';
-      rect(ax, facadeBottom + 4, 5, arcade - 4, shop);
-      rect(ax + 1, facadeBottom + 3, 3, 1, shop);
-    }
-    x += w + 1;
+  days.forEach((d, i) => {
+    const c = LEVEL[d.contributionLevel], [x, y] = spots[i];
+    if (!c) return;
+    rect(x, y, 2, 1, c);
+    if (d.contributionLevel !== 'FIRST_QUARTILE') glow.push([x - 1, y], [x + 2, y], [x, y - 1, 2, 1], [x, y + 1, 2, 1]);
+    if (rnd() < 0.06) flick.push([x, y, 2, 1]);
   });
-  return { flick, glow, ground };
+  return { flick, glow };
 }
 
-function square(ground, lamps, total) {
-  for (let y = ground; y < H; y++) for (let x = 0; x < W; x++) {
-    let l = 0; for (const lx of lamps) l = Math.max(l, 1 - Math.hypot((x - lx) / 34, (y - ground) / 9));
-    const stone = ((x >> 1) + (y & 1 ? 1 : 0)) % 3 === 0;
-    set(x, y, dither(x, y, l) ? (stone ? '#4a3d3a' : '#3b3238') : (stone ? '#151a33' : '#11152c'));
-  }
-  for (const lx of lamps) {
-    rect(lx, ground - 22, 1, 22, '#0b0f22');
-    rect(lx - 1, ground - 25, 3, 3, '#ffe3a1');
-    set(lx, ground - 26, '#0b0f22');
-  }
-  const label = `${total.toLocaleString('en-US')} contributions in the last year`;
-  const lw = textWidth(label), lx = Math.round((W - lw) / 2), ly = H - 10;
-  rect(lx - 4, ly - 3, lw + 8, 11, '#0b0f22');
-  text(label, lx, ly, '#9fb0ff');
+function label(total) {
+  const s = `${total.toLocaleString('en-US')} contributions in the last year`;
+  const lw = textWidth(s), lx = Math.round((W - lw) / 2), ly = H - 10;
+  rect(lx - 4, ly - 3, lw + 8, 11, '#060a1c');
+  text(s, lx, ly, '#9fb0ff');
 }
 
 // ---------- link buttons ----------
@@ -299,17 +269,24 @@ function button(label, accent) {
 // ---------- compose ----------
 const cal = await calendar();
 const days = cal.weeks.flatMap(w => w.contributionDays);
-const lamps = [44, 128, 212, 296, 380, 464, 548];
+const LY = H - 234 + 14;
 
-sky(200);
+sky(185); rect(0, 185, W, H - 185, SKY[SKY.length - 1]);
 moon(540, 30, 10);
 const nameBox = heroName('Elias', 9, 236, 30);
-const starGroups = stars([nameBox, [526, 16, 556, 44], [420, 50, 524, 190]], 150);
-hills();
-gartlberg(470, hillY(470) + 8);
-parishTower(96, 214);
-const { flick, glow, ground } = stadtplatz(days, lamps);
-square(ground, lamps, cal.totalContributions);
+const starGroups = stars([nameBox, [526, 16, 556, 44], [250, 120, 340, 190]], 140);
+const land = landscape(LY);
+halo(295, 168, 34);
+const church = gartlberg(281, 184);
+const { flick, glow } = townLights(land, days, [church]);
+label(cal.totalContributions);
+
+const S = 3, rgb = Buffer.alloc(W * S * H * S * 3);
+for (let y = 0; y < H * S; y++) for (let x = 0; x < W * S; x++) {
+  const c = hex(px[Math.floor(y / S) * W + Math.floor(x / S)] || '#000000');
+  rgb.set(c, (y * W * S + x) * 3);
+}
+const png = writePNG(rgb, W * S, H * S).toString('base64');
 
 const css = `
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}
@@ -320,14 +297,14 @@ const css = `
 .f{animation:fl 7s steps(1) infinite}.s{animation:sh 11s linear 2s infinite;opacity:0}
 @media (prefers-reduced-motion:reduce){.t0,.t1,.t2,.t3,.f,.s{animation:none}.s{opacity:0}}`;
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W * 3}" height="${H * 3}" shape-rendering="crispEdges" role="img" aria-label="Elias. The Stadtplatz of Pfarrkirchen at night with the Gartlberg church; every window is a day I shipped code in the last year.">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W * 3}" height="${H * 3}" shape-rendering="crispEdges" role="img" aria-label="Elias. Pfarrkirchen at night, seen from the Rott meadows, with the floodlit Gartlberg church; every light in the town is a day I shipped code in the last year.">
 <style>${css}</style>
 <defs><clipPath id="c"><rect width="${W}" height="${H}" rx="8"/></clipPath></defs>
 <g clip-path="url(#c)">
-${paths(px, W)}
+<image width="${W}" height="${H}" href="data:image/png;base64,${png}"/>
 ${starGroups.map((g, i) => `<g class="t${i}">${dots(g, i % 2 ? '#dfe6ff' : '#ffffff')}</g>`).join('')}
 <g opacity=".3">${dots(glow, '#ffd27a')}</g>
-<g class="f">${dots(flick, '#1a2142')}</g>
+<g class="f">${dots(flick, '#0e1532')}</g>
 <g class="s">${dots([[40, 18, 3, 1], [37, 17, 3, 1], [34, 16, 2, 1]], '#ffffff')}${dots([[30, 15, 3, 1], [26, 14, 3, 1]], '#9fb0ff')}</g>
 </g>
 </svg>
@@ -336,7 +313,6 @@ ${starGroups.map((g, i) => `<g class="t${i}">${dots(g, i % 2 ? '#dfe6ff' : '#fff
 mkdirSync(OUT, { recursive: true });
 writeFileSync(new URL('scene.svg', OUT), svg);
 writeFileSync(new URL('btn-x.svg', OUT), button('x  @eliascnrd', '#ffffff'));
-writeFileSync(new URL('btn-instagram.svg', OUT), button('instagram', '#ff7ab8'));
 writeFileSync(new URL('btn-linkedin.svg', OUT), button('linkedin', '#6aa6ff'));
 writeFileSync(new URL('btn-website.svg', OUT), button('eliasconrad.eu', '#9fb0ff'));
 writeFileSync(new URL('btn-apps.svg', OUT), button('my apps', '#ffd27a'));
