@@ -30,9 +30,6 @@ async function calendar() {
 const px = new Array(W * H).fill(null);
 const set = (x, y, c) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < W && y < H && c) px[y * W + x] = c; };
 const rect = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) set(x + i, y + j, c); };
-// Everything below the name is drawn on a coarse grid of B x B blocks, so it reads as pixel art.
-const B = 3;
-const block = (bx, by, c) => rect(bx * B, by * B, B, B, c);
 
 let seed = 20261230;
 const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
@@ -64,19 +61,18 @@ const dots = (list, c) => `<path fill="${c}" d="${list.map(([x, y, w = 1, h = 1]
 // ---------- blue-hour sky ----------
 const SKY = ['#08102e', '#0b1638', '#101e47', '#152858', '#1c336b', '#24407e', '#2f4e90', '#3d5c9c', '#55679f', '#6f6f98'];
 function sky(bottom) {
-  for (let by = 0; by * B < bottom; by++) {
-    const t = (by * B / bottom) ** 1.25 * (SKY.length - 1);
+  for (let y = 0; y < bottom; y++) {
+    const t = (y / bottom) ** 1.25 * (SKY.length - 1);
     const i = Math.floor(t), f = Math.min(1, Math.max(0, (t - i - 0.3) / 0.4));
-    for (let bx = 0; bx * B < W; bx++) block(bx, by, dither(bx, by, f) ? SKY[Math.min(i + 1, SKY.length - 1)] : SKY[i]);
+    for (let x = 0; x < W; x++) set(x, y, dither(x, y, f) ? SKY[Math.min(i + 1, SKY.length - 1)] : SKY[i]);
   }
 }
 
 function moon(cx, cy, r) {
-  const R = r / B, X = Math.round(cx / B), Y = Math.round(cy / B);
-  for (let y = -Math.ceil(R); y <= Math.ceil(R); y++) for (let x = -Math.ceil(R); x <= Math.ceil(R); x++) {
-    if (x * x + y * y > R * R + 0.5) continue;
-    if ((x - 4 / B) ** 2 + (y + 3 / B) ** 2 <= (R - 0.6) ** 2) continue;
-    block(X + x, Y + y, x + y < -1 ? '#fffbe8' : '#efe0a8');
+  for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+    if (x * x + y * y > r * r) continue;
+    if ((x - 4) ** 2 + (y + 3) ** 2 <= (r - 1) ** 2) continue;
+    set(cx + x, cy + y, x + y < -3 ? '#fffbe8' : '#efe0a8');
   }
 }
 
@@ -87,8 +83,8 @@ function stars(avoid, maxY) {
     const x = Math.floor(rnd() * W), y = Math.floor(rnd() * maxY * rnd());
     if (avoid.some(b => inBox(x, y, b))) continue;
     const g = n % 4;
-    const sx = x - x % B, sy = y - y % B, big = rnd() < 0.1;
-    groups[g].push(big ? [sx, sy, B, B] : [sx + (B >> 1), sy + (B >> 1), Math.max(1, B - 1), Math.max(1, B - 1)]);
+    if (rnd() < 0.1) groups[g].push([x, y - 1], [x - 1, y], [x, y], [x + 1, y], [x, y + 1]);
+    else groups[g].push([x, y]);
   }
   return groups;
 }
@@ -160,9 +156,9 @@ function writePNG(rgb, w, h) {
 }
 
 // ---------- the panorama at night ----------
-const NIGHT = ['#04071a', '#0a1029', '#121b3c', '#1d2a52', '#2c3d6c', '#425489', '#606ea3', '#7f8bbb'];
-const LEAF = ['#050d18', '#0c1a27', '#172b39'];
-const ROOF = ['#241830', '#452c44'];
+const NIGHT = ['#04071a', '#070b21', '#0a1029', '#0e1532', '#121b3c', '#172246', '#1d2a52', '#24335f', '#2c3d6c', '#36487a', '#425489', '#506197', '#606ea3', '#7480b2'];
+const LEAF = ['#050d18', '#08131f', '#0c1a27', '#112230', '#172b39'];
+const ROOF = ['#1c1426', '#281b30', '#36233a', '#452c44'];
 const PAL = [...NIGHT, ...LEAF, ...ROOF].map(hex);
 function quantize(c, x, y) {
   let a = 0, b = 0, da = 1e9, db = 1e9;
@@ -181,27 +177,15 @@ function landscape(LY) {
   if (w !== W) throw new Error(`landscape.png must be ${W} px wide`);
   const src = (x, y) => data.subarray((y * w + x) * 4, (y * w + x) * 4 + 4);
   const top = new Array(W).fill(h);
-  const oy = LY % B;
-  for (let by = 0; by * B < h; by++) for (let bx = 0; bx * B < W; bx++) {
-    // Average the photo over one block; keep the block only if most of it is land.
-    let r = 0, g = 0, b = 0, n = 0, all = 0;
-    for (let j = 0; j < B; j++) for (let i = 0; i < B; i++) {
-      const x = bx * B + i, y = by * B + j - oy;
-      if (x >= W || y < 0 || y >= h) continue;
-      all++;
-      const p = src(x, y);
-      if (p[3] < 128) continue;
-      r += p[0]; g += p[1]; b += p[2]; n++;
-    }
-    if (!n || n * 2 < all) continue;
-    r /= n; g /= n; b /= n;
-    const y0 = by * B - oy;
-    for (let i = 0; i < B; i++) if (bx * B + i < W) top[bx * B + i] = Math.min(top[bx * B + i], Math.max(0, y0));
+  for (let y = 0; y < h; y++) for (let x = 0; x < W; x++) {
+    const [r, g, b, a] = src(x, y);
+    if (a < 128) continue;
+    top[x] = Math.min(top[x], y);
     const L = lum(r, g, b), leaf = isLeaf(r, g, b), roof = r > g + 45 && r > b + 35;
-    const moonlit = 0.03 + 0.85 * L ** 1.9 + 0.08 * (1 - (y0 / h));
+    const moonlit = 0.03 + 0.85 * L ** 1.9 + 0.08 * (1 - (y / h));
     const base = hex(mix('#05081c', '#7a86b6', Math.min(1, moonlit)));
     const tint = leaf ? [-6, 2, -2] : roof ? [10, -6, -4] : [0, 0, 0];
-    rect(bx * B, LY + y0, B, B, quantize(base.map((v, i) => v + tint[i] * (0.6 + L)), bx, by));
+    set(x, LY + y, quantize(base.map((v, i) => v + tint[i] * (0.6 + L)), x, LY + y));
   }
   return { src, top, h };
 }
@@ -209,48 +193,43 @@ function landscape(LY) {
 // The Wallfahrtskirche on the Gartlberg, floodlit, drawn where it stands in the photo:
 // two slim towers with onion domes on the left, the long red-roofed nave to the right.
 function gartlberg(x, base) {
-  // Drawn in blocks: two towers with onion domes and crosses, then the nave with its red roof.
-  const W1 = '#fff2d2', Y1 = '#f2cb6b', Y2 = '#c99a46', DOME = '#3b6d66', DOME_L = '#5c9a8c', ROOF = '#b5573a', ROOF_D = '#8a3f2e', WIN = '#6a4a24';
-  const X = Math.round(x / B), Y = Math.round(base / B);
-  const bk = (i, j, c) => block(X + i, Y - j, c);
-  for (const t of [0, 3]) {
-    for (let j = 1; j <= 7; j++) { bk(t, j, j === 7 ? W1 : Y1); bk(t + 1, j, Y2); }
-    bk(t, 5, WIN);
-    bk(t, 8, DOME_L); bk(t + 1, 8, DOME);
-    bk(t, 9, W1);
+  const W1 = '#fff2d2', Y1 = '#f2cb6b', Y2 = '#c99a46', DOME = '#3b6d66', DOME_L = '#5c9a8c', ROOF = '#b5573a', ROOF_D = '#8a3f2e';
+  rect(x + 5, base - 9, 22, 9, Y1); rect(x + 5, base - 9, 22, 1, W1);
+  for (let i = 0; i < 4; i++) rect(x + 9 + i * 5, base - 6, 1, 2, '#7a5a2a');
+  for (let j = 0; j < 4; j++) rect(x + 4 + j, base - 13 + j, 24 - j * 2, 1, j ? ROOF : ROOF_D);
+  for (const tx of [x, x + 5]) {
+    rect(tx, base - 22, 4, 22, Y1); rect(tx, base - 22, 1, 22, W1); rect(tx + 3, base - 22, 1, 22, Y2);
+    rect(tx + 1, base - 17, 2, 3, '#5a3f22');
+    rect(tx, base - 24, 4, 2, DOME); rect(tx + 1, base - 26, 2, 2, DOME); set(tx + 1, base - 25, DOME_L);
+    set(tx + 1, base - 27, Y1); set(tx + 1, base - 28, W1); set(tx + 1, base - 29, W1); set(tx, base - 28, W1); set(tx + 2, base - 28, W1);
   }
-  for (let i = 5; i <= 11; i++) { bk(i, 1, Y1); bk(i, 2, i % 2 ? WIN : Y1); bk(i, 3, Y1); bk(i, 4, i === 5 ? ROOF_D : ROOF); }
-  bk(2, 1, Y2); bk(2, 2, Y2); bk(2, 3, Y2);
-  return [(X - 1) * B, (Y - 10) * B, (X + 13) * B, (Y + 1) * B];
+  return [x - 2, base - 30, x + 28, base + 1];
 }
 function halo(cx, cy, R) {
-  for (let by = Math.floor((cy - R) / B); by <= (cy + R) / B; by++) for (let bx = Math.floor((cx - R) / B); bx <= (cx + R) / B; bx++) {
-    const x = bx * B, y = by * B, d = Math.hypot(x - cx, (y - cy) * 1.5) / R;
+  for (let y = cy - R; y <= cy + R; y++) for (let x = cx - R; x <= cx + R; x++) {
+    const d = Math.hypot(x - cx, (y - cy) * 1.5) / R;
     if (d >= 1 || x < 0 || y < 0 || x >= W || y >= H) continue;
     const c = px[y * W + x];
-    if (c && dither(bx, by, (1 - d) ** 1.6)) block(bx, by, mix(c, '#e3bd72', 0.12 + 0.3 * (1 - d)));
+    if (c && dither(x, y, (1 - d) ** 1.6)) px[y * W + x] = mix(c, '#e3bd72', 0.1 + 0.25 * (1 - d));
   }
 }
 
 // One light per day, scattered over the houses of the town.
-const LIGHT_MIN = 0.4;
 const LEVEL = { FIRST_QUARTILE: '#9a6c2a', SECOND_QUARTILE: '#d99a3a', THIRD_QUARTILE: '#f8cc6a', FOURTH_QUARTILE: '#fff3c4' };
 function townLights(L0, days, avoid) {
-  const { src, top, h } = L0, cand = [], oy = LY % B;
-  for (let by = 0; by * B < h - 22; by++) for (let bx = 1; (bx + 1) * B < W; bx++) {
-    const x = bx * B + (B >> 1), y = by * B - oy + (B >> 1);
-    if (y < 0) continue;
+  const { src, top, h } = L0, cand = [];
+  for (let y = 0; y < h - 22; y++) for (let x = 2; x < W - 2; x++) {
     const [r, g, b, a] = src(x, y);
-    if (a < 128 || y < top[x] + B || isLeaf(r, g, b) || lum(r, g, b) < LIGHT_MIN) continue;
-    if (LY + by * B - oy > 248 || avoid.some(bx2 => inBox(x, LY + y, bx2))) continue;
-    cand.push([bx * B, LY + by * B - oy]);
+    if (a < 128 || y < top[x] + 3 || isLeaf(r, g, b) || lum(r, g, b) < 0.5) continue;
+    if (LY + y > 248 || avoid.some(bx => inBox(x, LY + y, bx))) continue;
+    cand.push([x, LY + y]);
   }
   for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
   const taken = new Set(), spots = [];
   for (const [x, y] of cand) {
     if (spots.length === days.length) break;
     let free = true;
-    for (const [i, j] of [[-B, 0], [B, 0], [0, -B], [0, B]]) if (taken.has((y + j) * W + x + i)) free = false;
+    for (let j = -1; j <= 1 && free; j++) for (let i = -2; i <= 2; i++) if (taken.has((y + j) * W + x + i)) { free = false; break; }
     if (!free) continue;
     taken.add(y * W + x); spots.push([x, y]);
   }
@@ -259,9 +238,9 @@ function townLights(L0, days, avoid) {
   days.forEach((d, i) => {
     const c = LEVEL[d.contributionLevel], [x, y] = spots[i];
     if (!c) return;
-    rect(x, y, B, B, c);
-    if (d.contributionLevel !== 'FIRST_QUARTILE') glow.push([x - B, y, B, B], [x + B, y, B, B]);
-    if (rnd() < 0.06) flick.push([x, y, B, B]);
+    rect(x, y, 2, 1, c);
+    if (d.contributionLevel !== 'FIRST_QUARTILE') glow.push([x - 1, y], [x + 2, y], [x, y - 1, 2, 1], [x, y + 1, 2, 1]);
+    if (rnd() < 0.06) flick.push([x, y, 2, 1]);
   });
   return { flick, glow };
 }
